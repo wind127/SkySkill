@@ -40,7 +40,7 @@ To debug a narrow slice, use `python -m pytest -m "not browser and not native"`,
 - The static UI needs no Node runtime. See `tools/vendor_assets.py` for the pinned asset sources. Preserve the upstream license files. Format the Studio JavaScript, CSS and HTML with Prettier using a print width of 108 when changing them.
 - Keep the English and Chinese guides consistent. Check commands, UI names, images and measured counts in both.
 - Regenerate the homepage artwork with `python tools/homepage.py`. Capture short GIFs from the bundled practice library with `python tools/studio_preview.py artifacts/clips --clips`. Inspect both languages before copying the GIFs to `docs/assets`.
-- Set `SKYSKILL_TEST_SETUP=1` to run the fresh-install and offline-restart test. It uses a disposable source checkout and can download dependencies. CI runs it on every supported runner.
+- Set `SKYSKILL_TEST_SETUP=1` to run the fresh-install and offline-restart test. It uses a disposable source checkout and can download dependencies. CI runs it on every supported runner. The uv launchers install the locked `build` group before building SkySkill in their private environment. This [two-phase install](https://docs.astral.sh/uv/concepts/projects/config/) avoids looking up a new Hatchling version on each fresh install.
 
 ## Public homepage
 

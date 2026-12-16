@@ -21,7 +21,7 @@ echo SkySkill ^| Preparing a private Python environment in this folder...
 where uv.exe >nul 2>nul
 if errorlevel 1 goto python
 set "UV_PROJECT_ENVIRONMENT=.venv-skyskill"
-uv.exe sync --locked --python 3.12 --all-extras --no-dev --inexact
+uv.exe sync --locked --python 3.12 --all-extras --no-dev --inexact --group build --no-build-isolation-package skyskill
 if errorlevel 1 goto failed
 goto launch
 

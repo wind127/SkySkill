@@ -12,7 +12,8 @@ fi
 
 echo "SkySkill | Preparing a private environment. First use needs internet." >&2
 if command -v uv >/dev/null 2>&1; then
-    UV_PROJECT_ENVIRONMENT="$envdir" uv sync --locked --all-extras --no-dev --inexact --python 3.12
+    UV_PROJECT_ENVIRONMENT="$envdir" uv sync --locked --all-extras --no-dev --inexact --python 3.12 \
+        --group build --no-build-isolation-package skyskill
 elif command -v python3 >/dev/null 2>&1 && python3 -I -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then
     python3 -I -m venv "$envdir"
     "$python" -I -m pip install -e ".[mcp]"
