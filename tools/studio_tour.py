@@ -59,7 +59,7 @@ async def walkthrough(page: Page, start: float) -> tuple[float, float, float]:
     await asyncio.sleep(1.2)
     await click("#speed", 0.15)
     await click("#toggle", 0.18)
-    await page.wait_for_function("document.querySelector('#movie').ended", timeout=45000)
+    await expect(page.locator("#movie")).to_have_js_property("ended", True, timeout=45000)
     await asyncio.sleep(0.8)
     await click('[data-id="params"]', 1.6)
     await click('[data-id="skill"]', 2)

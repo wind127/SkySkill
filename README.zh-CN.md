@@ -11,6 +11,8 @@
 
 ![SkySkill 中文工作台展示 Fieldnotes 旅行简报的录屏、时间轴、五个步骤和三个可编辑参数](docs/assets/studio.zh-CN.png)
 
+[下载 41 秒工作台演示视频](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4) · [下载中英双语离线指南](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-guide.html)
+
 ## 开始使用
 
 安装完成后，内置的 Fieldnotes 练习页可以离线运行。无需 API 密钥，也无需下载模型。

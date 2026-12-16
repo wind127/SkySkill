@@ -43,3 +43,7 @@ To debug a narrow slice, use `python -m pytest -m "not browser and not native"`,
 ## Pull requests
 
 Explain the behavior change, include a synthetic reproduction and list the platforms and tests you actually exercised. Flag any new network permission, additional captured data, compatibility break or effect on an approval gate.
+
+## Releasing from a clean checkout
+
+Build the distributions with `uv build`. Use `python tools/package_release.py --check-only` to compare runtime files with Git. The optional walkthrough can be recorded with `python tools/studio_tour.py artifacts/tour` and copied to the build directory as `SkySkill-Studio.mp4` after inspection. Use `python tools/package_release.py` to create a source ZIP, example ZIP, bilingual offline guide and SHA-256 list from a clean commit. No command in these tools publishes files.

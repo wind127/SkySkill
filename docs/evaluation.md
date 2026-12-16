@@ -39,6 +39,10 @@ The Windows command needs an interactive Windows desktop and the Windows extra. 
 
 For unit and integration coverage, use `python -m pytest -q` with the development dependencies. Tests include a real loopback HTTP form, multi-hop redirects, a browser-driven Studio session, bundle validation, generated launchers and an MCP stdio client. Some tests deliberately alter the reference answer to ensure the scorer reports a mismatch.
 
+On Windows with Python 3.12.11, the standard run passed 94 tests with 84% statement coverage. The one opt-in test passed separately via `python tools/local_ai.py --test-studio`. It used a real local model between recording and export, validated the downloaded bundle and checked the changed-input result in Studio. A clean Python 3.10.5 environment also installed the wheel, recorded the demo and ran the generated launcher successfully.
+
+The included example passed the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref) with `skills-ref validate examples/plan-field-trip`. This checks the skill format. The separate runtime tests check its behavior.
+
 ## What is measured
 
 ### Trace extraction

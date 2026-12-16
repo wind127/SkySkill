@@ -10,6 +10,8 @@ For example, enter a trip title, choose a region, tick a checkbox and preview a 
 
 ![SkySkill Studio showing the recorded Fieldnotes workflow, its timeline, five steps and three editable inputs](docs/assets/studio.png)
 
+[Download the 41-second Studio walkthrough](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4) · [Get the bilingual offline guide](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-guide.html)
+
 ## Try it
 
 The included Fieldnotes practice app runs offline after installation. No API key or model download is required.
