@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "T",
+          "type": "integer"
+        },
+        "op": {
+          "enum": [
+            "click",
+            "fill",
+            "select",
+            "toggle",
+            "press",
+            "verify",
+            "review",
+            "focus",
+            "scroll"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Target",
+          "default": {
+            "role": "",
+            "name": "",
+            "label": "",
+            "test_id": "",
+            "element_id": "",
+            "placeholder": "",
+            "automation_id": "",
+            "submit": false
+          }
+        },
+        "key": {
+          "anyOf": [
+            {
+              "enum": [
+                "Enter",
+                "Escape",
+                "Tab",
+                "ArrowDown",
+                "ArrowUp"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "multiline",
+                "email",
+                "number",
+                "date",
+                "boolean",
+                "option"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "t",
+        "op"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "T",
+          "type": "integer"
+        },
+        "file": {
+          "pattern": "^frames/[0-9]{5}\\.jpg$",
+          "title": "File",
+          "type": "string"
+        },
+        "change": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Change",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t",
+        "file",
+        "change"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "web",
+            "windows"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "app": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "App"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "description": "Independent semantic locator candidates, never raw selectors or coordinates.",
+      "properties": {
+        "role": {
+          "default": "",
+          "maxLength": 120,
+          "pattern": "^(?:[a-zA-Z][a-zA-Z0-9-]*)?$",
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Label",
+          "type": "string"
+        },
+        "test_id": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Test Id",
+          "type": "string"
+        },
+        "element_id": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Element Id",
+          "type": "string"
+        },
+        "placeholder": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Placeholder",
+          "type": "string"
+        },
+        "automation_id": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Automation Id",
+          "type": "string"
+        },
+        "submit": {
+          "default": false,
+          "title": "Submit",
+          "type": "boolean"
+        }
+      },
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "skyskill.trace/v1",
+      "default": "skyskill.trace/v1",
+      "title": "Format",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "duration_ms": {
+      "maximum": 86400000,
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+    },
+    "frames": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Frame"
+      },
+      "maxItems": 5000,
+      "title": "Frames",
+      "type": "array"
+    },
+    "video": {
+      "anyOf": [
+        {
+          "const": "screen.webm",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Video"
+    },
+    "width": {
+      "default": 1280,
+      "maximum": 16384,
+      "minimum": 1,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 800,
+      "maximum": 16384,
+      "minimum": 1,
+      "title": "Height",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "source",
+    "duration_ms",
+    "events"
+  ],
+  "title": "Trace",
+  "type": "object"
+}

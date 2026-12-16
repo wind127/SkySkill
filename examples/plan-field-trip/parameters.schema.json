@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plan-field-trip",
+  "type": "object",
+  "properties": {
+    "trip_title": {
+      "title": "Trip title",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "region": {
+      "title": "Region",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "description": "Visible option label"
+    },
+    "include_a_map": {
+      "title": "Include a map",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "trip_title",
+    "region",
+    "include_a_map"
+  ],
+  "additionalProperties": false
+}

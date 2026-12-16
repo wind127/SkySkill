@@ -1,0 +1,128 @@
+{
+  "format": "skyskill.workflow/v1",
+  "name": "plan-field-trip",
+  "intent": "Preview a Fieldnotes trip brief with a title, region and optional map",
+  "source": {
+    "kind": "web",
+    "url": "https://fieldnotes.skyskill.test/"
+  },
+  "parameters": [
+    {
+      "name": "trip_title",
+      "kind": "text",
+      "label": "Trip title"
+    },
+    {
+      "name": "region",
+      "kind": "option",
+      "label": "Region"
+    },
+    {
+      "name": "include_a_map",
+      "kind": "boolean",
+      "label": "Include a map"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Trip title",
+        "label": "Trip title",
+        "test_id": "trip-title",
+        "element_id": "trip-title",
+        "placeholder": "Weekend escape",
+        "automation_id": "",
+        "submit": false
+      },
+      "title": "Fill Trip title",
+      "evidence": [
+        1
+      ],
+      "t": 6156,
+      "param": "trip_title"
+    },
+    {
+      "id": "s02",
+      "op": "select",
+      "target": {
+        "role": "combobox",
+        "name": "Region",
+        "label": "Region",
+        "test_id": "",
+        "element_id": "region",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "title": "Choose Region",
+      "evidence": [
+        2
+      ],
+      "t": 7953,
+      "param": "region"
+    },
+    {
+      "id": "s03",
+      "op": "toggle",
+      "target": {
+        "role": "checkbox",
+        "name": "Include a map",
+        "label": "Include a map",
+        "test_id": "",
+        "element_id": "map",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "title": "Set Include a map",
+      "evidence": [
+        4
+      ],
+      "t": 10092,
+      "param": "include_a_map"
+    },
+    {
+      "id": "s04",
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Preview brief",
+        "label": "",
+        "test_id": "",
+        "element_id": "preview",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "title": "Click Preview brief",
+      "evidence": [
+        5
+      ],
+      "t": 12358
+    },
+    {
+      "id": "s05",
+      "op": "verify",
+      "target": {
+        "role": "status",
+        "name": "",
+        "label": "",
+        "test_id": "",
+        "element_id": "",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "title": "Check that status is visible",
+      "evidence": [
+        6
+      ],
+      "t": 14562,
+      "contains": "trip_title"
+    }
+  ],
+  "analysis": "rules"
+}

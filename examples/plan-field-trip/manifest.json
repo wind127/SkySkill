@@ -1,0 +1,9 @@
+{
+  "format": "skyskill.bundle/v1",
+  "sha256": {
+    "SKILL.md": "eb561919414513f34b01ef1e91fe30c6ffb8e64c3f8acfed8681c283594c6aec",
+    "workflow.json": "730164f642fd39f2d03a085cf97498a2f5504b3927fdf638d1e415a69767c900",
+    "parameters.schema.json": "4c136a86866722a7c7f7977c0d65ea1479c136d91e51eb63990bb02b3f856e1f",
+    "scripts/run.py": "bf019602299f7c31b140ac6823450d7492f740d1b9e3e2e1e82e7af5eaeb12cb"
+  }
+}
