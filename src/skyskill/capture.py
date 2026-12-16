@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image
-from playwright.async_api import Error, Page
+from playwright.async_api import Error, Locator, Page
 from pydantic import ValidationError
 
 from .media import FPS, Recording
@@ -207,6 +207,16 @@ class WebCapture:
             self.recording.close()
 
 
+async def select_sample(control: Locator, value: str) -> None:
+    """Choose an option in our sample pages using its unique first letter."""
+    # ArrowDown can open a native menu without committing a choice. Type-ahead
+    # produces the trusted input event that the recorder needs on every platform.
+    await control.focus()
+    await control.press(value[0].lower())
+    if await control.input_value() != value:
+        raise SkySkillError("The demonstration could not select the expected option.")
+
+
 async def demonstrate(page: Page, *, pace: float = 0.12) -> None:
     """An actual, synthetic user demonstration on Fieldnotes. No external requests."""
     await asyncio.sleep(pace)
@@ -214,9 +224,7 @@ async def demonstrate(page: Page, *, pace: float = 0.12) -> None:
     await title.click()
     await title.press_sequentially("Copper weekend", delay=max(1, int(pace * 240)))
     await asyncio.sleep(pace)
-    region = page.get_by_label("Region")
-    await region.focus()
-    await region.press("ArrowDown")
+    await select_sample(page.get_by_label("Region"), "Iceland")
     await asyncio.sleep(pace)
     await page.get_by_label("Include a map").check()
     await asyncio.sleep(pace)

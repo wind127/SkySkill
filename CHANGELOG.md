@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.2](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) · 2026-12-16
+
+- Fix the automated sample recording on macOS. The trip and parcel demonstrations now type the initial of the intended option and check that the browser selected it. They stop with an explicit error if selection fails. This preserves all five steps of the trip workflow.
+- Run setup, offline restart, recording, replay and package checks on macOS alongside Windows and Ubuntu. Add a regression test for menus where an arrow key opens the list without selecting a new value.
+
 ## [0.1.1](https://github.com/wind127/SkySkill/releases/tag/v0.1.1) · 2026-12-16
 
 - See a workflow go from Iceland to Kyoto in the new [English](https://wind127.github.io/SkySkill/) and [Chinese](https://wind127.github.io/SkySkill/zh/) project pages. Both include a short Studio recording and one copyable setup prompt.

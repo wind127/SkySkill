@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from skyskill.capture import WebCapture
+from skyskill.capture import WebCapture, select_sample
 from skyskill.models import Source
 from skyskill.safety import DEMO_URL
 from skyskill.web import web_page
@@ -58,9 +58,7 @@ async def bake(directory: Path) -> None:
             await page.get_by_label("Trip title").press_sequentially("Nordic weekend", delay=60)
             await asyncio.sleep(0.4)
             await move(467, 466)
-            region = page.get_by_label("Region")
-            await region.focus()
-            await region.press("ArrowDown")
+            await select_sample(page.get_by_label("Region"), "Iceland")
             await asyncio.sleep(0.5)
             await move(121, 533)
             await page.get_by_label("Include a map").check()

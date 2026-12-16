@@ -7,7 +7,7 @@ from PIL import Image
 from playwright.async_api import expect
 
 from skyskill.bundle import load_trace, render
-from skyskill.capture import WebCapture, demonstrate, record_web
+from skyskill.capture import WebCapture, demonstrate, record_web, select_sample
 from skyskill.learn import learn, revise
 from skyskill.models import Source, Target
 from skyskill.runtime import execute, replay
@@ -16,6 +16,32 @@ from skyskill.web import WebDriver, resolve, web_page
 
 pytestmark = pytest.mark.browser
 DATA = {"trip_title": "新旅程 / 旅行", "region": "Kyoto", "include_a_map": False}
+
+
+async def test_sample_select_when_arrow_navigation_does_not_commit(tmp_path):
+    """Some native menus open on ArrowDown without selecting a value."""
+    source = Source(kind="web", url=DEMO_URL)
+    async with web_page(source) as page:
+        capture = WebCapture(page, source, tmp_path / "menu", video=False, toolbar=False)
+        await capture.start()
+        try:
+            region = page.get_by_label("Region")
+            await region.evaluate("""element => {
+                // Page-generated events must not be counted as demonstration steps.
+                element.dispatchEvent(new Event('input', { bubbles: true }));
+                element.addEventListener('keydown', event => {
+                    if (event.key.startsWith('Arrow')) event.preventDefault();
+                });
+            }""")
+            await demonstrate(page, pace=0.02)
+            trace = await capture.finish()
+            assert await region.input_value() == "Iceland"
+            assert [e.op for e in trace.events].count("select") == 1
+            await region.evaluate("element => element.querySelector('option:checked').remove()")
+            with pytest.raises(SkySkillError, match="could not select"):
+                await select_sample(region, "Iceland")
+        finally:
+            await capture.abort()
 
 
 async def test_real_video_and_layout_change(tmp_path: Path):

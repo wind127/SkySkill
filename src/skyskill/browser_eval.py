@@ -12,7 +12,7 @@ from typing import Any
 
 from playwright.async_api import Page, Route
 
-from .capture import WebCapture, demonstrate
+from .capture import WebCapture, demonstrate, select_sample
 from .evaluation import FIXTURES
 from .inputs import Bindings
 from .learn import learn, revise
@@ -139,7 +139,7 @@ async def _demonstrate(page: Page, key: str) -> None:
     elif key == "parcel":
         await page.get_by_label("Parcels").fill("2")
         await page.get_by_label("Weight").fill("7")
-        await page.get_by_label("Service").press("ArrowDown")
+        await select_sample(page.get_by_label("Service"), "Priority")
         await page.get_by_role("button", name="Calculate total").click()
     elif key == "handoff":
         await page.get_by_label("项目名").fill("夏日")

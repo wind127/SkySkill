@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skyskill"
-version = "0.1.1"
+version = "0.1.2"
 description = "Turn a recorded computer demonstration into a reusable, reviewable Agent Skill."
 readme = "README.md"
 requires-python = ">=3.10"
