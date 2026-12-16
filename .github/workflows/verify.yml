@@ -22,6 +22,8 @@ jobs:
             python: "3.13"
           - os: windows-latest
             python: "3.12"
+          - os: macos-latest
+            python: "3.12"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
@@ -40,8 +42,8 @@ jobs:
       - name: Install Chromium and Linux libraries
         if: runner.os == 'Linux'
         run: uv run --no-sync python -m playwright install --with-deps chromium
-      - name: Install Chromium on Windows
-        if: runner.os == 'Windows'
+      - name: Install Chromium on Windows and macOS
+        if: runner.os != 'Linux'
         run: uv run --no-sync python -m playwright install chromium
       - run: uv run --no-sync ruff check src tests tools
       - run: uv run --no-sync ruff format --check src tests tools
