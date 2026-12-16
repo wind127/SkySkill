@@ -5,3 +5,4 @@
 *.gif binary
 *.woff2 binary
 *.webm binary
+*.cmd text eol=crlf

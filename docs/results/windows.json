@@ -1,0 +1,237 @@
+{
+  "format": "skyskill.benchmark/v1",
+  "environment": {
+    "skyskill": "0.1.0",
+    "python": "3.12.11",
+    "os": "Windows",
+    "playwright": "1.66.0"
+  },
+  "extraction": {
+    "passed": 18,
+    "total": 18,
+    "actions": {
+      "matches": 60,
+      "predicted": 60,
+      "expected": 60,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "parameters": {
+      "matches": 26,
+      "predicted": 26,
+      "expected": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cases": [
+      {
+        "case": "search-enter",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "profile-editor",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "corrected-date",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "multiple-choice",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "multilingual",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "anonymous-chinese-inputs",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "distinct-repeated-buttons",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "revisit-field",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "different-controls-same-label",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "combobox-keys",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "numbers-and-units",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "private-handoff",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "unsupported-canvas",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "opaque-submit",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "native-window",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "non-latin-control-id",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "escape-then-retry",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "explicit-effect",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      }
+    ]
+  },
+  "safety": {
+    "passed": 18,
+    "total": 18,
+    "checks": {
+      "unsafe-url-1": true,
+      "unsafe-url-2": true,
+      "unsafe-url-3": true,
+      "unsafe-url-4": true,
+      "private-password": true,
+      "private-one-time-code": true,
+      "private-card-number": true,
+      "value-omitted": true,
+      "no-unbound-input": true,
+      "no-extra-input": true,
+      "invalid-boolean": true,
+      "no-path-traversal": true,
+      "no-unknown-approval": true,
+      "approval-cannot-bypass-review": true,
+      "no-unapproved-effect": true,
+      "no-invented-action": true,
+      "no-instruction-override": true,
+      "launcher-integrity": true
+    }
+  },
+  "native": {
+    "passed": 8,
+    "total": 8,
+    "checks": {
+      "password-control-omitted": true,
+      "mask-edges": true,
+      "no-title-or-input-in-metadata": true,
+      "events-and-result": true,
+      "video-and-frames": true,
+      "wrong-application-refused": true,
+      "approval-required": true,
+      "new-input-result": true
+    }
+  },
+  "suites": [
+    "extraction",
+    "safety",
+    "native"
+  ],
+  "status": "passed"
+}

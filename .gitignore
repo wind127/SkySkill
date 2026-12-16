@@ -5,6 +5,14 @@ recordings/
 sessions/
 artifacts/
 exports/
+/skills/
+/skyskill-demo/
+/rebuilt/
+trace.json
+**/frames/*.jpg
+!src/skyskill/assets/practice/trace.json
+!src/skyskill/assets/practice/frames/*.jpg
+*.ggml
 *.webm
 !src/skyskill/assets/practice/screen.webm
 *.mp4

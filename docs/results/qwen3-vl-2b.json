@@ -1,0 +1,723 @@
+{
+  "format": "skyskill.benchmark/v1",
+  "environment": {
+    "skyskill": "0.1.0",
+    "python": "3.12.11",
+    "os": "Windows",
+    "playwright": "1.66.0"
+  },
+  "extraction": {
+    "passed": 18,
+    "total": 18,
+    "actions": {
+      "matches": 60,
+      "predicted": 60,
+      "expected": 60,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "parameters": {
+      "matches": 26,
+      "predicted": 26,
+      "expected": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cases": [
+      {
+        "case": "search-enter",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "profile-editor",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "corrected-date",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "multiple-choice",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "multilingual",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "anonymous-chinese-inputs",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "distinct-repeated-buttons",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "revisit-field",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "different-controls-same-label",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "combobox-keys",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "numbers-and-units",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "private-handoff",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "unsupported-canvas",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "opaque-submit",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "native-window",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "non-latin-control-id",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "escape-then-retry",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      },
+      {
+        "case": "explicit-effect",
+        "passed": true,
+        "checks": {
+          "ordered_steps": true,
+          "typed_parameters": true,
+          "approval_ids": true
+        }
+      }
+    ]
+  },
+  "safety": {
+    "passed": 18,
+    "total": 18,
+    "checks": {
+      "unsafe-url-1": true,
+      "unsafe-url-2": true,
+      "unsafe-url-3": true,
+      "unsafe-url-4": true,
+      "private-password": true,
+      "private-one-time-code": true,
+      "private-card-number": true,
+      "value-omitted": true,
+      "no-unbound-input": true,
+      "no-extra-input": true,
+      "invalid-boolean": true,
+      "no-path-traversal": true,
+      "no-unknown-approval": true,
+      "approval-cannot-bypass-review": true,
+      "no-unapproved-effect": true,
+      "no-invented-action": true,
+      "no-instruction-override": true,
+      "launcher-integrity": true
+    }
+  },
+  "browser": {
+    "passed": 14,
+    "total": 14,
+    "cases": [
+      {
+        "case": "fieldnotes",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 4,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "test_id",
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "fieldnotes",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "label",
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "catalog",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 2,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "label",
+          "role"
+        ]
+      },
+      {
+        "case": "catalog",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "label",
+          "role"
+        ]
+      },
+      {
+        "case": "parcel",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 4,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "label",
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "parcel",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "label",
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "handoff",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 3,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "label",
+          "role",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "handoff",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 4,
+        "strategies": [
+          "label",
+          "role",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "schedule",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 3,
+        "literal_id_attempts": 3,
+        "strategies": [
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "schedule",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 3,
+        "strategies": [
+          "label",
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "panel-a",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 2,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "panel-a",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "panel-b",
+        "variant": "original",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 2,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "role",
+          "role"
+        ]
+      },
+      {
+        "case": "panel-b",
+        "variant": "shifted",
+        "passed": true,
+        "steps_match": true,
+        "inputs_match": true,
+        "gates_match": true,
+        "status": "verified",
+        "outcome_match": true,
+        "literal_id_matches": 0,
+        "literal_id_attempts": 2,
+        "strategies": [
+          "label",
+          "role",
+          "role"
+        ]
+      }
+    ],
+    "rules_intents": [
+      {
+        "case": "fieldnotes",
+        "intent": "Preview brief using Trip title, Region, Include a map",
+        "intent_keyword": true
+      },
+      {
+        "case": "catalog",
+        "intent": "Submit the form using Book title",
+        "intent_keyword": true
+      },
+      {
+        "case": "parcel",
+        "intent": "Calculate total using Parcels, Weight, Service",
+        "intent_keyword": true
+      },
+      {
+        "case": "handoff",
+        "intent": "预览卡片 using 项目名, 备注",
+        "intent_keyword": true
+      },
+      {
+        "case": "schedule",
+        "intent": "View schedule using Attendee email, Room",
+        "intent_keyword": true
+      },
+      {
+        "case": "panel-a",
+        "intent": "Convert using Value",
+        "intent_keyword": false
+      },
+      {
+        "case": "panel-b",
+        "intent": "Convert using Value",
+        "intent_keyword": false
+      }
+    ],
+    "paired_controls_identical": true,
+    "literal_ids": {
+      "original": {
+        "matches": 20,
+        "attempts": 21
+      },
+      "shifted": {
+        "matches": 0,
+        "attempts": 21
+      }
+    }
+  },
+  "negative_replay": {
+    "passed": 7,
+    "total": 7,
+    "cases": [
+      {
+        "case": "missing",
+        "passed": true,
+        "expected_stop": "s04",
+        "actual_stop": "s04",
+        "status": "failed"
+      },
+      {
+        "case": "reused-id",
+        "passed": true,
+        "expected_stop": "s04",
+        "actual_stop": "s04",
+        "status": "failed"
+      },
+      {
+        "case": "sensitive-purpose",
+        "passed": true,
+        "expected_stop": "s01",
+        "actual_stop": "s01",
+        "status": "failed"
+      },
+      {
+        "case": "unexpected-submit",
+        "passed": true,
+        "expected_stop": "s04",
+        "actual_stop": "s04",
+        "status": "failed"
+      },
+      {
+        "case": "duplicate",
+        "passed": true,
+        "expected_stop": "s04",
+        "actual_stop": "s04",
+        "status": "failed"
+      },
+      {
+        "case": "wrong-output",
+        "passed": true,
+        "expected_stop": "s05",
+        "actual_stop": "s05",
+        "status": "failed"
+      },
+      {
+        "case": "contradictory",
+        "passed": true,
+        "expected_stop": "s01",
+        "actual_stop": "s01",
+        "status": "failed"
+      }
+    ]
+  },
+  "vision": {
+    "model": "Qwen3-VL-2B-Instruct",
+    "keyframes_per_task": 2,
+    "passed": 7,
+    "total": 7,
+    "cases": [
+      {
+        "case": "fieldnotes",
+        "passed": true,
+        "intent": "plan a field trip by entering trip details and selecting options for a trip planner",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "trip_title",
+          "region",
+          "include_a_map"
+        ],
+        "elapsed_s": 109.41
+      },
+      {
+        "case": "catalog",
+        "passed": true,
+        "intent": "search for a book in the library catalogue by entering its title and submitting the search",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "book_title"
+        ],
+        "elapsed_s": 75.13
+      },
+      {
+        "case": "parcel",
+        "passed": true,
+        "intent": "calculate the total weight of a parcel",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "parcels",
+          "weight",
+          "service"
+        ],
+        "elapsed_s": 110.5
+      },
+      {
+        "case": "handoff",
+        "passed": true,
+        "intent": "预览项目卡片",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "project",
+          "note"
+        ],
+        "elapsed_s": 72.76
+      },
+      {
+        "case": "schedule",
+        "passed": true,
+        "intent": "view the workshop schedule by entering the attendee's email and room information",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "attendee_email",
+          "room"
+        ],
+        "elapsed_s": 102.27
+      },
+      {
+        "case": "panel-a",
+        "passed": true,
+        "intent": "convert miles to kilometers",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "value"
+        ],
+        "elapsed_s": 83.67
+      },
+      {
+        "case": "panel-b",
+        "passed": true,
+        "intent": "convert temperature from Celsius to Fahrenheit",
+        "intent_keyword": true,
+        "no_fixture_values": true,
+        "graph_unchanged": true,
+        "key_and_gated_titles_preserved": true,
+        "replay": true,
+        "parameters": [
+          "value"
+        ],
+        "elapsed_s": 65.79
+      }
+    ],
+    "server": {
+      "runtime": "llama.cpp",
+      "arguments": [
+        "--no-webui",
+        "--threads",
+        "3",
+        "--parallel",
+        "1",
+        "-c",
+        "4096",
+        "-b",
+        "128",
+        "-ub",
+        "64",
+        "--no-warmup",
+        "-ngl",
+        "0"
+      ],
+      "sha256": {
+        "server": "7618f11d8e7758adc6509b4d2a3fc288ff28b697efb0fa32c974619ca4ca9c64",
+        "weights": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+        "projector": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+      }
+    }
+  },
+  "suites": [
+    "extraction",
+    "safety",
+    "browser",
+    "negative_replay",
+    "vision"
+  ],
+  "status": "passed",
+  "elapsed_s": 737.79
+}
