@@ -75,9 +75,10 @@ async def test_capture_and_replay(title, tmp_path):
     assert [s.op for s in workflow.steps] == ["fill", "toggle", "click", "verify"]
     workflow = revise(workflow, verify={"s04": workflow.parameters[0].name})
     new = {workflow.parameters[0].name: "Changed input", workflow.parameters[1].name: False}
-    report = await replay(workflow, new, set(workflow.approvals), window=title)
+    report = await replay(workflow, new, set(workflow.approvals), window=title, include_result=True)
     assert report.status == "verified"
     assert controls["105"].CurrentName == "Ready Changed input 0"
+    assert report.result_text == "Ready Changed input 0"
 
 
 def test_native_identity(title):
@@ -85,3 +86,15 @@ def test_native_identity(title):
         Window(title, "wrong-app.exe")
     with pytest.raises(SkySkillError, match="exact"):
         Window(title + "not-this-one")
+
+
+def test_native_discovery_hides_window_text_and_passwords(title, capsys):
+    import json
+
+    from skyskill.cli import main
+
+    assert main(["controls", "--window", title]) == 0
+    out = capsys.readouterr().out
+    assert title not in out
+    ids = {item.get("automation_id") for item in json.loads(out)["controls"]}
+    assert "105" in ids and "106" not in ids

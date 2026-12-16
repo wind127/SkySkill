@@ -52,6 +52,11 @@ def test_independent_apply(practice):
     assert proc.returncode == 0, proc.stderr
     assert json.loads(proc.stdout)["status"] == "verified"
     assert "Spring notebook" not in proc.stdout
+    explicit = launch(practice, "--input", "-", "--apply", "--include-result")
+    assert explicit.returncode == 0, explicit.stderr
+    assert (
+        json.loads(explicit.stdout)["result_text"] == "Brief ready Spring notebook · Kyoto · No map"
+    )
 
 
 def test_check_pack_and_stdin_errors(practice, tmp_path, capsys):

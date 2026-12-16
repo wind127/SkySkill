@@ -152,3 +152,20 @@ def test_no_model_on_empty_or_overwritten_recording(trace, tmp_path):
     (tmp_path / "trace.json").write_text(trace.model_dump_json(), encoding="utf-8")
     with pytest.raises(SkySkillError, match="requires"):
         analyze(tmp_path, "trip", provider="local")
+
+
+def test_model_cannot_relabel_keyboard_or_approved_action(trace):
+    from skyskill.learn import learn
+    from skyskill.models import Event, Target
+
+    event = Event(t=0, op="press", key="Enter", target=Target(label="Book title"))
+    submit = Event(t=100, op="click", target=Target(role="button", name="Submit form"))
+    plan = learn(Trace(source=trace.source, duration_ms=150, events=(event, submit)), "find-book")
+    proposal = {
+        "intent": "Search a library catalogue",
+        "steps": {"s01": "Click the lookup button", "s02": "Click the harmless link"},
+        "variable_names": {},
+    }
+    annotated = accept(plan, proposal, "local")
+    assert annotated.steps == plan.steps
+    assert annotated.approvals == plan.approvals

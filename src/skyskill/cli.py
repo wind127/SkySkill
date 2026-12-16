@@ -90,6 +90,10 @@ def parser() -> argparse.ArgumentParser:
     app.add_argument("--version", action="version", version=f"SkySkill {__version__}")
     sub = app.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local capabilities")
+    controls = sub.add_parser(
+        "controls", help="List visible UI Automation controls for one Windows app"
+    )
+    controls.add_argument("--window", required=True, help="Exact title of a single open window")
     studio = sub.add_parser("studio", help="Open the local recording and review studio")
     studio.add_argument("--data", type=Path, default=HOME / "studio")
     studio.add_argument("--port", type=int, default=0, help="Use a free port by default")
@@ -145,6 +149,11 @@ def parser() -> argparse.ArgumentParser:
                 "--headed", action="store_true", help="Show Chromium while running"
             )
             command.add_argument("--timeout-ms", type=int, default=5000)
+            command.add_argument(
+                "--include-result",
+                action="store_true",
+                help="Include visible text from the final verified control. May echo input data.",
+            )
         elif name == "pack":
             command.add_argument("--out", type=Path, help="New ZIP file")
     evaluation = sub.add_parser("eval", help="Run the included reproducible benchmark")
@@ -256,21 +265,25 @@ async def doctor() -> dict[str, Any]:
     from playwright.async_api import Error, async_playwright
 
     browser = None
+    recorder = False
     try:
         async with async_playwright() as pw:
+            recorder = Path(pw.chromium.executable_path).is_file()
             instance = await pw.chromium.launch()
             browser = instance.version
             await instance.close()
     except Error:
         pass
     return {
-        "status": "ready" if browser else "needs-browser",
+        "status": "ready" if browser and recorder else "needs-browser",
         "version": __version__,
         "python": platform.python_version(),
         "chromium": browser,
+        "headed_executable": recorder,
+        "headless_replay": bool(browser),
         "windows": sys.platform == "win32" and find_spec("pywinauto") is not None,
         "mcp": find_spec("mcp") is not None,
-        "install": None if browser else "python -m playwright install chromium",
+        "install": None if browser and recorder else "python -m playwright install chromium",
     }
 
 
@@ -278,6 +291,16 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
     command = args.command
     if command == "doctor":
         return asyncio.run(doctor())
+    if command == "controls":
+        from .native import Window
+
+        surface = Window(args.window)
+        visible = [
+            target.model_dump(exclude_defaults=True)
+            for element in surface.elements()
+            if not element.CurrentIsOffscreen and (target := surface.describe(element)) is not None
+        ]
+        return {"app": surface.app, "controls": visible}
     if command == "demo":
         return asyncio.run(demo(args.out))
     if command == "studio":
@@ -365,6 +388,7 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
             values,
             set(args.approve),
             headed=args.headed,
+            include_result=args.include_result,
             window=args.window,
             timeout_ms=args.timeout_ms,
         )

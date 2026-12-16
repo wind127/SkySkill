@@ -57,7 +57,7 @@ class Source(Contract):
 class Target(Contract):
     """Independent semantic locator candidates, never raw selectors or coordinates."""
 
-    role: Label = ""
+    role: Label = Field(default="", pattern=r"^(?:[a-zA-Z][a-zA-Z0-9-]*)?$")
     name: Label = ""
     label: Label = ""
     test_id: Label = ""

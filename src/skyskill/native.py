@@ -338,9 +338,11 @@ class NativeEvents:
 
 
 class NativeDriver:
-    def __init__(self, window: Window, timeout_ms: int):
+    def __init__(self, window: Window, timeout_ms: int, *, result_step: str | None = None):
         self.window = window
         self.timeout_ms = timeout_ms
+        self.result_step = result_step
+        self.result_text: str | None = None
 
     async def perform(self, step: Step, params: Bindings) -> str:
         until = time.monotonic() + self.timeout_ms / 1000
@@ -370,16 +372,29 @@ class NativeDriver:
                 if time.monotonic() >= until:
                     raise SkySkillError("Native result did not match.")
                 await asyncio.sleep(0.1)
+            if step.id == self.result_step and step.target.role == "Text":
+                self.result_text = clean_label(element.CurrentName, 1000) or None
         else:
             raise SkySkillError("Unsupported native operation.")
         return "automation_id" if step.target.automation_id else "accessible_name"
 
 
 async def native_replay(
-    workflow: Workflow, params: Bindings, title: str, timeout_ms: int
+    workflow: Workflow,
+    params: Bindings,
+    title: str,
+    timeout_ms: int,
+    *,
+    include_result: bool = False,
 ) -> Report:
     surface = Window(title, workflow.source.app)
-    return await execute(workflow, params, NativeDriver(surface, timeout_ms))
+    return await execute(
+        workflow,
+        params,
+        NativeDriver(
+            surface, timeout_ms, result_step=workflow.steps[-1].id if include_result else None
+        ),
+    )
 
 
 class NativeCapture:

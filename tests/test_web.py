@@ -133,3 +133,66 @@ async def test_record_private_field_and_control_key(tmp_path):
         assert [s.op for s in workflow.steps] == ["review", "fill", "press", "verify"]
         with pytest.raises(SkySkillError, match="manual"):
             await replay(workflow, {"trip_title": "New"}, set(workflow.approvals))
+
+
+async def test_reused_id_and_changed_field_purpose_do_not_authorize_actions(tmp_path):
+    source = Source(kind="web", url=DEMO_URL)
+    async with web_page(source) as page:
+        cap = WebCapture(page, source, tmp_path / "sample", video=False, toolbar=False)
+        await cap.start()
+        await demonstrate(page, pace=0.03)
+        plan = learn(await cap.finish(), "adjust")
+        await page.goto(DEMO_URL)
+        await page.locator("#preview").evaluate("el=>el.textContent='Delete everything'")
+        report = await execute(plan, DATA, WebDriver(page, source, 350))
+        assert report.status == "failed" and report.steps[-1].id == "s04"
+        assert not await page.get_by_role("status").count()
+        await page.goto(DEMO_URL)
+        await page.locator("#trip-title").evaluate("el=>el.setAttribute('name','access_token')")
+        report = await execute(plan, DATA, WebDriver(page, source, 350))
+        assert report.status == "failed" and report.steps[-1].id == "s01"
+        assert await page.get_by_label("Trip title").input_value() == ""
+
+
+async def test_manual_pick_uses_identity_and_never_persists_echoed_text(tmp_path):
+    source = Source(kind="web", url=DEMO_URL)
+    async with web_page(source) as page:
+        capture = WebCapture(page, source, tmp_path / "pick", video=False)
+        await capture.start()
+        bar = page.locator("#skyskill-recording-bar")
+        await expect(bar).to_have_attribute("data-paused", "no")
+        await page.get_by_label("Trip title").fill("SkySkill Echo Canary")
+        await page.evaluate("""() => {
+            const card = document.createElement("p");
+            card.id = "card";
+            card.textContent = document.querySelector("#trip-title").value;
+            card.style = "position:fixed;top:20px;left:10px;z-index:18;background:white";
+            document.body.append(card);
+        }""")
+        box = await bar.bounding_box()
+        assert box
+        await page.mouse.click(box["x"] + box["width"] - 202, box["y"] + box["height"] / 2)
+        await page.locator("#card").click()
+        trace = await capture.finish()
+        assert "SkySkill Echo Canary" not in trace.model_dump_json()
+        assert trace.events[-1].op == "verify"
+        assert trace.events[-1].target.element_id == "card"
+        assert not trace.events[-1].target.name
+        assert b"Echo Canary" not in b"".join(render(learn(trace, "pick-result")).values())
+
+
+async def test_empty_status_is_not_a_verified_outcome(tmp_path):
+    source = Source(kind="web", url=DEMO_URL)
+    async with web_page(source) as page:
+        capture = WebCapture(page, source, tmp_path / "empty", video=False, toolbar=False)
+        await capture.start()
+        await demonstrate(page, pace=0.03)
+        plan = learn(await capture.finish(), "verify-status")
+        await page.goto(DEMO_URL)
+        await page.locator("#preview").evaluate("""el => el.addEventListener("click", () => {
+            const result = document.querySelector("#result");
+            result.style.minHeight = "25px";
+            result.textContent = "  ";
+        })""")
+        report = await execute(plan, DATA, WebDriver(page, source, 400))
+        assert report.status == "failed" and report.steps[-1].id == "s05"

@@ -134,7 +134,26 @@ def accept(plan: Workflow, proposal: dict[str, Any], provider: Provider) -> Work
                 )
             ):
                 raise ValueError
-        revised = revise(plan, intent=intent, titles=titles, rename=rename)
+        # A language model can paraphrase a keystroke as a click. Preserve the
+        # executable instruction whenever its operation is precise or consequential.
+        verbs = {
+            "fill": r"fill|enter|type|input|填写|输入",
+            "select": r"select|choose|pick|选择",
+            "toggle": r"toggle|set|check|enable|disable|勾选|切换|设置",
+            "click": r"click|press|open|tap|点击|打开",
+            "verify": r"verify|check|confirm|inspect|验证|检查|确认",
+        }
+        grounded = {
+            step.id: (
+                titles[step.id]
+                if step.op in verbs
+                and not step.approval_reason(plan.source)
+                and re.match(verbs[step.op], titles[step.id], re.I)
+                else step.title
+            )
+            for step in plan.steps
+        }
+        revised = revise(plan, intent=intent, titles=grounded, rename=rename)
         return Workflow.model_validate(revised.model_dump() | {"analysis": provider})
     except (KeyError, ValueError, ValidationError, TypeError, SkySkillError):
         raise SkySkillError(
