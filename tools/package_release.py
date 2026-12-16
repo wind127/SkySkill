@@ -30,12 +30,32 @@ EXTRA = {
     "CHANGELOG.md",
     "Start-SkySkill.cmd",
     "Start-SkySkill-AI.cmd",
+    "start.sh",
+    "INSTALL.md",
+    "tools/windows_starter.py",
     "uv.lock",
     "pyproject.toml",
     "docs/vision.md",
     "docs/results/qwen3-vl-2b.json",
     "docs/results/windows.json",
     "docs/assets/studio.png",
+    "docs/assets/studio.zh-CN.png",
+    "docs/assets/studio.gif",
+    "docs/assets/studio.zh-CN.gif",
+    "docs/assets/replay.svg",
+    "docs/assets/replay.zh-CN.svg",
+    "docs/cli.md",
+    "docs/cli.zh-CN.md",
+    "tools/homepage.py",
+    "tools/site.py",
+    "website/index.html",
+    "website/style.css",
+    "website/site.js",
+    "website/strings.json",
+    "website/flight.svg",
+    "website/landscape.svg",
+    "website/en.vtt",
+    "website/zh.vtt",
     "tools/local_ai.py",
     "tools/generated.py",
     "schemas/trace.schema.json",
@@ -106,7 +126,7 @@ def validate(dist: Path) -> None:
     print(f"Checked {len(package)} package files and {len(items)} source distribution files.")
 
 
-def prepare(folder: Path) -> None:
+def prepare(folder: Path, windows_uv: Path | None = None) -> None:
     if git("status", "--porcelain"):
         raise SystemExit("Commit the reviewed changes before assembling a release.")
     inputs = {f"{PACKAGE}-py3-none-any.whl", f"{PACKAGE}.tar.gz", "SkySkill-Studio.mp4"}
@@ -133,6 +153,10 @@ def prepare(folder: Path) -> None:
         ],
         check=True,
     )
+    if windows_uv is not None:
+        from windows_starter import build_starter
+
+        build_starter(folder, windows_uv)
     files = sorted(folder.iterdir(), key=lambda p: p.name)
     with (folder / "SHA256SUMS").open("x", encoding="utf-8", newline="\n") as stream:
         for path in files:
@@ -145,8 +169,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument(
+        "--windows-uv", type=Path, help="Directory with pinned uv Windows ZIP and both licenses"
+    )
     args = parser.parse_args()
     if args.check_only:
         validate(args.dist)
     else:
-        prepare(args.dist)
+        prepare(args.dist, args.windows_uv)

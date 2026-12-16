@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import platform
+import subprocess
 import sys
 from datetime import datetime
 from importlib.util import find_spec
@@ -97,7 +99,7 @@ def parser() -> argparse.ArgumentParser:
         "controls", help="List visible UI Automation controls for one Windows app"
     )
     controls.add_argument("--window", required=True, help="Exact title of a single open window")
-    studio = sub.add_parser("studio", help="Open the local recording and review studio")
+    studio = argparse.ArgumentParser(add_help=False)
     studio.add_argument("--data", type=Path, default=HOME / "studio")
     studio.add_argument("--port", type=int, default=0, help="Use a free port by default")
     studio.add_argument(
@@ -110,6 +112,16 @@ def parser() -> argparse.ArgumentParser:
         "--no-open",
         action="store_true",
         help="Print the private local link without opening a browser",
+    )
+    sub.add_parser("studio", parents=[studio], help="Open Studio without installing anything")
+    start = sub.add_parser(
+        "start", parents=[studio], help="Install Chromium if needed and open local Studio"
+    )
+    start.add_argument(
+        "--check", action="store_true", help="Set up and verify the offline example, then exit"
+    )
+    start.add_argument(
+        "--verify", action="store_true", help="Verify the offline example before opening Studio"
     )
     demo = sub.add_parser(
         "demo", help="Record and replay an offline practice workflow with changed inputs"
@@ -276,12 +288,16 @@ async def demo(out: Path) -> dict[str, Any]:
 async def doctor() -> dict[str, Any]:
     from playwright.async_api import Error, async_playwright
 
+    from .web import launch_browser
+
     browser = None
+    channel = None
     recorder = False
     try:
         async with async_playwright() as pw:
             recorder = Path(pw.chromium.executable_path).is_file()
-            instance = await pw.chromium.launch()
+            instance, channel = await launch_browser(pw, headed=False)
+            recorder = recorder or channel == "msedge"
             browser = instance.version
             await instance.close()
     except Error:
@@ -291,12 +307,52 @@ async def doctor() -> dict[str, Any]:
         "version": __version__,
         "python": platform.python_version(),
         "chromium": browser,
+        "browser_channel": channel,
         "headed_executable": recorder,
         "headless_replay": bool(browser),
         "windows": sys.platform == "win32" and find_spec("pywinauto") is not None,
         "mcp": find_spec("mcp") is not None,
         "install": None if browser and recorder else "python -m playwright install chromium",
     }
+
+
+def _prepare(verify: bool) -> dict[str, Any]:
+    """Only the explicit start command can install a missing browser."""
+    print("SkySkill | Checking the browser...", file=sys.stderr, flush=True)
+    info = asyncio.run(doctor())
+    if info["status"] != "ready":
+        print(
+            "SkySkill | Preparing Chromium. First use needs internet.", file=sys.stderr, flush=True
+        )
+        install = subprocess.run(
+            [sys.executable, "-I", "-m", "playwright", "install", "--no-shell", "chromium"],
+            env={**os.environ, "PLAYWRIGHT_SKIP_BROWSER_GC": "1"},
+            stdout=sys.stderr,
+        )
+        if install.returncode:
+            raise SkySkillError("Chromium setup failed. Check your connection and retry.")
+        info = asyncio.run(doctor())
+        if info["status"] != "ready":
+            raise SkySkillError(
+                "Chromium could not start. Check system dependencies in INSTALL.md."
+            )
+    if info.get("browser_channel") == "msedge":
+        print("SkySkill | Using Edge in a fresh session.", file=sys.stderr, flush=True)
+    if verify:
+        from .library import practice
+
+        print("SkySkill | Testing the offline trip planner...", file=sys.stderr, flush=True)
+        plan = practice()
+        if not plan.source.is_demo or plan.approvals:
+            raise SkySkillError("Unexpected demo destination or action.")
+        report = asyncio.run(replay(plan, SAMPLE_INPUT, set(), include_result=True))
+        if (
+            report.status != "verified"
+            or report.result_text != "Brief ready Spring notebook · Kyoto · No map"
+        ):
+            raise SkySkillError("The offline demo did not return the expected trip brief.")
+        info.update(demo=report.status, result=report.result_text)
+    return info
 
 
 def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
@@ -320,9 +376,16 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
         return {"app": surface.app, "controls": visible}
     if command == "demo":
         return asyncio.run(demo(args.out))
-    if command == "studio":
+    if command in {"start", "studio"}:
         from .studio import LocalModel, serve
 
+        if command == "start":
+            info = _prepare(args.check or args.verify)
+            if args.check:
+                return info
+            if args.verify:
+                print(json.dumps(info, ensure_ascii=False), flush=True)
+            print("SkySkill | Keep this terminal open. Press Ctrl+C to stop.", file=sys.stderr)
         local = (
             LocalModel(model=args.local_model, port=args.local_port) if args.local_model else None
         )

@@ -4,16 +4,100 @@ import argparse
 import asyncio
 import secrets
 import socket
+import subprocess
 import tempfile
 from pathlib import Path
 
+import imageio_ffmpeg
 import uvicorn
-from playwright.async_api import async_playwright, expect
+from playwright.async_api import Browser, async_playwright, expect
 
 from skyskill.studio import create_app
 
 
-async def preview(folder: Path) -> None:
+async def clip(browser: Browser, url: str, folder: Path, zh: bool) -> None:
+    """Select key moments in the real recording and skip the replay wait."""
+    from studio_tour import POINTER
+
+    path = folder / ("studio.zh-CN.gif" if zh else "studio.gif")
+    page = await browser.new_page(
+        locale="zh-CN" if zh else "en-US",
+        viewport={"width": 960, "height": 740},
+        reduced_motion="reduce",
+    )
+    await page.goto(url, wait_until="networkidle")
+    await page.evaluate("document.fonts.ready")
+    await page.evaluate(POINTER)
+    await expect(page.locator("#movie")).to_have_js_property("readyState", 4, timeout=20000)
+    frames = []
+
+    async def hold(ticks: int) -> None:
+        frames.extend([await page.screenshot()] * ticks)
+
+    async def click(target: str) -> None:
+        control = page.locator(target)
+        await control.hover()
+        await hold(1)
+        await control.click()
+
+    for instant in [0.2, 4.3, 5.6, 6.6, 8.6, 10.7, 12.9, 14.7]:
+        await page.locator("#movie").evaluate(
+            """(video, t) => new Promise(resolve => {
+                video.addEventListener('seeked', () => requestAnimationFrame(() => resolve()), {once:true});
+                video.currentTime=t;
+            })""",
+            instant,
+        )
+        await hold(3 if instant in (0.2, 14.7) else 1)
+    await click('[data-id="params"]')
+    await hold(4)
+    await click('[data-id="skill"]')
+    await expect(page.locator("#source")).to_contain_text("trip_title")
+    await hold(5)
+    await click('[data-act="test"]')
+    await hold(6)
+    await click("#submit")
+    await expect(page.locator("#dialog-title")).to_have_text(
+        "结果检查通过" if zh else "Result verified", timeout=60000
+    )
+    await expect(page.locator(".dialog-body")).to_contain_text("Kyoto")
+    await hold(9)
+    await page.close()
+    filters = (
+        "split[frames][src];[src]palettegen[p];"
+        "[frames][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
+    )
+    subprocess.run(
+        [
+            imageio_ffmpeg.get_ffmpeg_exe(),
+            "-v",
+            "error",
+            "-n",
+            "-threads",
+            "2",
+            "-framerate",
+            "4",
+            "-f",
+            "image2pipe",
+            "-c:v",
+            "png",
+            "-i",
+            "-",
+            "-filter_complex_threads",
+            "2",
+            "-filter_complex",
+            filters,
+            "-loop",
+            "0",
+            str(path),
+        ],
+        input=b"".join(frames),
+        check=True,
+    )
+    print(path, path.stat().st_size, "bytes", flush=True)
+
+
+async def preview(folder: Path, clips: bool = False) -> None:
     folder.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -33,6 +117,11 @@ async def preview(folder: Path) -> None:
                 await asyncio.sleep(0.02)
             async with async_playwright() as p:
                 browser = await p.chromium.launch()
+                if clips:
+                    for zh in (False, True):
+                        await clip(browser, "http://" + host + "/#" + token, folder, zh)
+                    await browser.close()
+                    return
                 page = await browser.new_page(
                     viewport={"width": 1440, "height": 920}, locale="en-US", reduced_motion="reduce"
                 )
@@ -78,4 +167,6 @@ async def preview(folder: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    asyncio.run(preview(parser.parse_args().folder))
+    parser.add_argument("--clips", action="store_true", help="Capture the two README GIFs")
+    args = parser.parse_args()
+    asyncio.run(preview(args.folder, args.clips))

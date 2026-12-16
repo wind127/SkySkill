@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skyskill"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn a recorded computer demonstration into a reusable, reviewable Agent Skill."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,6 +33,7 @@ dev = [
 ]
 
 [project.urls]
+Homepage = "https://wind127.github.io/SkySkill/"
 Repository = "https://github.com/wind127/SkySkill"
 Issues = "https://github.com/wind127/SkySkill/issues"
 
@@ -44,9 +45,9 @@ packages = ["src/skyskill"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "src/skyskill", "tests", "tools", "examples", "schemas", "docs",
+  "src/skyskill", "tests", "tools", "examples", "schemas", "docs", "website",
   "LICENSE", "README*.md", "SECURITY.md", "CONTRIBUTING.md", "CHANGELOG.md",
-  "Start-SkySkill*.cmd", "pyproject.toml", "uv.lock", ".gitattributes", ".gitignore",
+  "Start-SkySkill*.cmd", "start.sh", "INSTALL.md", "pyproject.toml", "uv.lock", ".gitattributes", ".gitignore",
 ]
 
 [tool.pytest.ini_options]

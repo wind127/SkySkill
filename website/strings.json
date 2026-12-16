@@ -1,0 +1,137 @@
+{
+  "title": [
+    "SkySkill — Record a workflow. Give your agent a skill.",
+    "SkySkill — 演示一次，让 Agent 学会你的操作"
+  ],
+  "meta": [
+    "Record one browser or Windows task, review the generated Agent Skill and replay it with new inputs. Download SkySkill or install it with a single prompt.",
+    "把网页或 Windows 操作演示变成可复用的 Agent Skill。查看实机演示，复制一句部署提示词，或下载 Windows 启动包。"
+  ],
+  "nav": ["Use cases", "使用场景"],
+  "setup": ["Get started", "开始使用"],
+  "docs": ["Docs", "文档"],
+  "privacy": ["Privacy", "隐私说明"],
+  "navLabel": ["Main navigation", "主导航"],
+  "mainLink": ["Skip to content", "跳到正文"],
+  "titleA": ["Demonstrate once.", "演示一次，"],
+  "titleB": ["Automate forever.", "往后自动执行。"],
+  "pitch": [
+    "Same clicks, different data? Show SkySkill one task in your browser or a Windows app. It turns the steps into an editable Agent Skill you can run with new inputs.",
+    "同一张表，每次只换几个值？在网页或 Windows 应用里演示一遍，SkySkill 就能提取操作步骤和参数，生成可复用的 Agent Skill。"
+  ],
+  "copy": ["Copy setup prompt", "复制部署提示词"],
+  "copied": ["Copied", "已复制"],
+  "pasted": [
+    "Paste the prompt into a local coding agent, such as Codex.",
+    "请粘贴到能在本机执行命令的 Agent 中，例如 Codex。"
+  ],
+  "manual": [
+    "Text selected. Copy it with your keyboard.",
+    "已选中文字，请手动复制。"
+  ],
+  "command": ["Copy command", "复制命令"],
+  "windows": ["Windows ZIP", "Windows 启动包"],
+  "moreOS": ["macOS & Linux", "macOS 与 Linux"],
+  "noKey": ["No API key needed for the demo.", "练习无需 API 密钥。"],
+  "play": ["Watch the demo", "观看演示"],
+  "videoTitle": [
+    "From an Iceland recording to a Kyoto replay",
+    "从冰岛到京都，换参重放同一个技能"
+  ],
+  "close": ["Close video", "关闭视频"],
+  "videoNote": [
+    "Recorded in Studio with sample data. The wait for replay is shortened.",
+    "演示使用内置示例数据，已缩短重放时的等待时间。"
+  ],
+  "fallback": ["Download video", "下载视频"],
+  "posterAlt": [
+    "SkySkill Studio with a recorded trip planner and five steps",
+    "SkySkill 工作台显示旅行简报录屏和五个步骤"
+  ],
+  "benefit": [
+    "What do you keep doing by hand?",
+    "还有哪些步骤，你每天都要重复？"
+  ],
+  "benefitSub": [
+    "How operations teams, QA engineers and agent builders use the same recording.",
+    "同一次旅行简报演示，运营人员、测试工程师和 Agent 开发者都能复用。"
+  ],
+  "ops": ["Operations", "运营录入"],
+  "opsTitle": [
+    "Fill out a form for every new booking",
+    "同一张表，换个项目又要填一次"
+  ],
+  "opsBody": [
+    "Record a trip brief for Iceland with a map. For the next booking, change the title, choose Kyoto and turn the map off. Three new inputs are enough to replay the same five steps.",
+    "第一次做冰岛简报，勾选地图。下次把标题换成「春日手记」，目的地选京都，取消地图。只改三个参数，就能重放原来的五个步骤。"
+  ],
+  "qa": ["Quality assurance", "软件测试"],
+  "qaTitle": [
+    "Recheck the result after a redesign",
+    "页面改版，又得从头检查一遍"
+  ],
+  "qaBody": [
+    "A button can keep its old ID and do something different. Test with new values and check the final message. SkySkill stops if the control is ambiguous or the expected result is missing.",
+    "按钮的 ID 没变，功能却可能变了。用新数据重放，再核对结果文字。控件不唯一或结果不符时，SkySkill 会停在对应步骤。"
+  ],
+  "builders": ["Agent builders", "Agent 开发"],
+  "devTitle": [
+    "Teach each new agent where to click",
+    "换一个 Agent，又要解释每次点击"
+  ],
+  "devBody": [
+    "Share the generated instructions, typed inputs and runnable workflow in a five-file ZIP. Another agent can review and adapt it. The recording stays on your computer.",
+    "把操作说明、参数定义和执行脚本一起导出。另一个 Agent 可以检查、修改和运行这五个文件，原始录屏留在你的电脑上。"
+  ],
+  "illustration": [
+    "One skill takes a trip from Iceland with a map to Kyoto without a map",
+    "同一份技能从带地图的冰岛行程切换为不带地图的京都行程"
+  ],
+  "inputs": ["Inspect example inputs", "查看输入样例"],
+  "metricLabel": ["Synthetic browser tests", "合成网页任务评测"],
+  "metricA": ["Replays gave the expected result", "换参重放得到了预期结果"],
+  "metricB": [
+    "Injected errors stopped at the right step",
+    "遇到故意引入的错误时在预期步骤停止"
+  ],
+  "metricMore": ["Read the benchmark", "评测方法与局限"],
+  "devMore": ["Open the full skill", "查看完整技能"],
+  "downloadSample": ["Download ZIP", "下载技能包"],
+  "installTitle": ["Run SkySkill locally", "在本机启动 SkySkill"],
+  "installSub": [
+    "Choose one way to start. The first launch downloads dependencies. The practice workflow runs offline.",
+    "任选一种方式。首次启动需联网下载依赖，安装后即可离线练习。"
+  ],
+  "choose": ["Setup method", "安装方式"],
+  "localAgent": ["AI agent", "AI 助手"],
+  "promptHow": [
+    "Paste this into Codex or another agent that can run commands on your computer.",
+    "将这段提示词发给 Codex 等能在你电脑上运行命令的 Agent。"
+  ],
+  "winHow": [
+    "Extract the entire ZIP and double-click Start-SkySkill.cmd. Keep the terminal open. No Python setup is required.",
+    "完整解压启动包，双击 Start-SkySkill.cmd。无需预装 Python，使用期间请保持终端窗口开启。"
+  ],
+  "windowsDL": ["Download for Windows x64", "下载 Windows x64 版"],
+  "winSize": [
+    "27 MB ZIP. First launch downloads about 122 MiB with Edge available. If a browser is needed, add about 316 MiB.",
+    "压缩包约 27 MB。首次启动还需下载约 122 MiB。如果没有可用的 Edge 或 Playwright Chromium，浏览器及配套工具还需约 316 MiB。"
+  ],
+  "unixLink": ["Download source", "下载源码包"],
+  "unixHow": [
+    "Extract the ZIP. Open a terminal in the project folder and run this command. Requires uv or Python 3.10+ with venv and pip.",
+    "解压源码包，在项目目录打开终端，运行下方命令。需要 uv 或带 venv 和 pip 的 Python 3.10+。"
+  ],
+  "tryTitle": ["Once Studio opens", "打开工作台后"],
+  "first": [
+    "Choose “Plan a field trip” and “Test run”. Run with the sample values and look for “Result verified”.",
+    "选择「制作旅行简报 → 试运行」，直接用示例参数执行。看到「结果检查通过」后，就能换一组输入再试。"
+  ],
+  "installHelp": ["Installation help", "安装与排错"],
+  "limit": [
+    "Use one site or one supported Windows window per workflow. Real actions need review. Inspect labels and images before sharing.",
+    "一次录制限一个网站或一个受支持的 Windows 窗口。真实操作前请审核步骤，分享前检查标签和画面。"
+  ],
+  "license": ["MIT license", "MIT 许可证"],
+  "brand": ["Independent open-source project", "独立开源项目"]
+}

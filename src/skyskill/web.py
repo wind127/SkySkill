@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
+import sys
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
@@ -13,10 +15,12 @@ from typing import Any, cast
 from urllib.parse import urlsplit
 
 from playwright.async_api import (
+    Browser,
     BrowserContext,
     Error,
     Locator,
     Page,
+    Playwright,
     Route,
     WebSocketRoute,
     async_playwright,
@@ -28,6 +32,7 @@ from .models import Source, Step, Target
 from .safety import SkySkillError, clean_label, credential, origin
 
 STATIC = Path(__file__).parent / "assets"
+WINDOWS = sys.platform == "win32"
 MASK = (
     "input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox])"
     ":not([type=radio]), textarea, select, [contenteditable]:not([contenteditable=false]), "
@@ -90,6 +95,28 @@ async def restrict_hops(page: Page, source: Source) -> None:
     )
 
 
+async def launch_browser(playwright: Playwright, *, headed: bool) -> tuple[Browser, str]:
+    """Choose an engine before any action. Never attach to a personal profile."""
+    engine = playwright.chromium
+    if (
+        WINDOWS
+        and os.getenv("SKYSKILL_BROWSER") != "chromium"
+        and not Path(engine.executable_path).is_file()
+    ):
+        try:
+            return await engine.launch(channel="msedge", headless=not headed), "msedge"
+        except Error:
+            # Edge may be unavailable. Only the explicit start command can install Chromium.
+            pass
+    try:
+        return await engine.launch(headless=not headed), "chromium"
+    except Error:
+        if headed or not Path(engine.executable_path).is_file():
+            raise
+        # One full Chromium download can handle both recording and headless replay.
+        return await engine.launch(headless=True, channel="chromium"), "chromium"
+
+
 @asynccontextmanager
 async def web_page(
     source: Source,
@@ -103,7 +130,7 @@ async def web_page(
         raise SkySkillError("Expected a web source.")
     try:
         async with async_playwright() as playwright:
-            browser = await playwright.chromium.launch(headless=not headed)
+            browser, _ = await launch_browser(playwright, headed=headed)
             try:
                 context = await browser.new_context(
                     viewport={"width": width, "height": height},

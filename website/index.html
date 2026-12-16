@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>$title</title>
+  <meta name="description" content="$meta">
+  <meta name="theme-color" content="#e5f3ff">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$meta">
+  <meta property="og:image" content="$home$poster">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="$canonical">
+  <link rel="alternate" hreflang="zh-CN" href="${home}zh/">
+  <link rel="alternate" hreflang="en" href="$home">
+  <link rel="icon" href="${base}mark.svg">
+  <link rel="preload" as="font" href="${base}jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}style.css">
+  <script src="${base}site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+  <a class="skip" href="#main">$mainLink</a>
+  <div class="sky" id="home">
+    <header class="wrap">
+      <a class="logo" href="#home"><img src="${base}mark.svg" alt="" width="35" height="35">SkySkill</a>
+      <nav aria-label="$navLabel">
+        <a href="#examples">$nav</a>
+        <a href="#install">$setup</a>
+        <a href="$repo/blob/main/$readme">$docs</a>
+      </nav>
+      <div class="utilities">
+        <a class="lang" href="$alternative" lang="$otherLang"><svg><use href="#language"/></svg>$languageName</a>
+        <a class="repo" href="$repo">GitHub <svg><use href="#external"/></svg></a>
+      </div>
+    </header>
+    <main id="main" class="wrap hero">
+      <div class="intro">
+        <h1>$titleA<br>$titleB</h1>
+        <p>$pitch</p>
+        <div class="actions">
+          <a class="button primary" href="#install" data-copy="prompt"><svg><use href="#copy"/></svg><span>$copy</span></a>
+          <a class="button ghost" href="$windowsURL"><svg><use href="#down"/></svg>$windows</a>
+        </div>
+        <div class="aside"><a href="#install" data-show="unix">$moreOS</a><span>$noKey</span></div>
+      </div>
+      <div class="showcase">
+        <img src="${base}flight.svg" class="plane" alt="">
+        <a href="$movie" id="play" class="film" aria-label="$play (0:41)">
+          <img class="poster" src="${base}$poster" alt="$posterAlt" width="$imgWidth" height="$imgHeight" fetchpriority="high">
+          <span class="watch"><svg viewBox="0 0 22 22"><path d="M5 3Q5 1 7 2l13 8q1.5 1 0 2L7 20Q5 21 5 19Z"/></svg>$play <time datetime="PT41S">0:41</time></span>
+        </a>
+      </div>
+    </main>
+  </div>
+  <section id="examples" class="wrap section">
+    <h2>$benefit</h2>
+    <p class="lede">$benefitSub</p>
+    <div class="examples interactive">
+      <div class="choice" role="tablist" aria-label="$nav" aria-orientation="vertical">
+        <button role="tab" aria-controls="brief" id="ops" aria-selected="true">
+          <small>$ops</small><strong>$opsTitle</strong><span>$opsBody</span>
+        </button>
+        <button role="tab" aria-controls="verify" id="qa" aria-selected="false" tabindex="-1">
+          <small>$qa</small><strong>$qaTitle</strong><span>$qaBody</span>
+        </button>
+        <button role="tab" aria-controls="skill" id="builder" aria-selected="false" tabindex="-1">
+          <small>$builders</small><strong>$devTitle</strong><span>$devBody</span>
+        </button>
+      </div>
+      <div class="artifact">
+        <div id="brief" role="tabpanel" aria-labelledby="ops">
+          <img src="${base}$art" width="1240" height="396" loading="lazy" alt="$illustration">
+          <p><a href="$repo/blob/main/examples/inputs.json">$inputs <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="verify" role="tabpanel" aria-labelledby="qa" hidden>
+          <h3>$metricLabel</h3>
+          <div class="metric"><strong>14/14</strong> $metricA</div>
+          <div class="metric"><strong>7/7</strong> $metricB</div>
+          <p><a href="$repo/blob/main/docs/evaluation.md">$metricMore <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="skill" role="tabpanel" aria-labelledby="builder" hidden>
+          <div class="code"><b>plan-field-trip / SKILL.md</b><pre>$procedure</pre></div>
+          <p><a href="$repo/blob/main/examples/plan-field-trip/SKILL.md">$devMore <svg><use href="#external"/></svg></a>
+          <a href="$repo/releases/latest/download/plan-field-trip.zip">$downloadSample <svg><use href="#down"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="setup" id="install">
+    <div class="wrap section">
+      <h2>$installTitle</h2>
+      <p class="lede">$installSub</p>
+      <div class="setup-grid">
+        <div class="interactive instructions">
+          <div class="platforms" role="tablist" aria-label="$choose">
+            <button role="tab" aria-selected="true" aria-controls="agent-setup" id="agent">$localAgent</button>
+            <button role="tab" aria-selected="false" aria-controls="win-setup" id="windows" tabindex="-1">Windows</button>
+            <button role="tab" aria-selected="false" aria-controls="unix-setup" id="unix" tabindex="-1">macOS / Linux</button>
+          </div>
+          <div id="agent-setup" role="tabpanel" aria-labelledby="agent">
+            <p>$promptHow</p>
+            <pre id="prompt" tabindex="0">$prompt</pre>
+            <button class="button primary" data-copy="prompt"><svg><use href="#copy"/></svg><span>$copy</span></button>
+          </div>
+          <div id="win-setup" role="tabpanel" aria-labelledby="windows" hidden>
+            <p>$winHow</p>
+            <a href="$windowsURL" class="button primary"><svg><use href="#down"/></svg>$windowsDL</a>
+            <p class="note">$winSize</p>
+          </div>
+          <div id="unix-setup" role="tabpanel" aria-labelledby="unix" hidden>
+            <p><a href="$repo/archive/refs/heads/main.zip">$unixLink <svg><use href="#down"/></svg></a></p>
+            <p>$unixHow</p>
+            <pre id="command" tabindex="0">sh start.sh</pre>
+            <button class="button primary" data-copy="command"><svg><use href="#copy"/></svg><span>$command</span></button>
+          </div>
+        </div>
+        <div class="practice">
+          <h3>$tryTitle</h3>
+          <p>$first</p>
+          <p class="note">$limit</p>
+          <a href="$repo/blob/main/INSTALL.md$help">$installHelp <svg><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap">
+    <div><a class="logo" href="#home"><img src="${base}mark.svg" width="25" height="25" alt="">SkySkill</a>
+    <span>$brand</span></div>
+    <div><a href="$repo/releases/latest">$version</a><a href="$repo/blob/main/SECURITY.md">$privacy</a><a href="$repo/blob/main/LICENSE">$license</a><a href="$repo">GitHub</a></div>
+  </footer>
+  <dialog id="theater" aria-labelledby="movie-title">
+    <div class="player-head">
+      <h2 id="movie-title">$videoTitle</h2>
+      <button class="close" aria-label="$close"><svg><use href="#plus"/></svg></button>
+    </div>
+    <video id="movie" controls playsinline preload="none" data-src="${base}studio.mp4" width="1440" height="920">
+      <track kind="captions" srclang="$captionLang" label="$captionLabel" data-src="${base}$captionLang.vtt" default>
+    </video>
+    <div class="player-foot"><span>$videoNote</span><a href="$movie">$fallback</a></div>
+  </dialog>
+  <div role="status" class="message" data-copied="$copied" data-pasted="$pasted" data-manual="$manual" aria-live="polite"></div>
+</body>
+</html>
