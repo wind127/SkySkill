@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SkySkill — Record a workflow. Give your agent a skill.</title>
+  <meta name="description" content="Record one browser or Windows task, review the generated Agent Skill and replay it with new inputs. Download SkySkill or install it with a single prompt.">
+  <meta name="theme-color" content="#e5f3ff">
+  <meta property="og:title" content="SkySkill — Record a workflow. Give your agent a skill.">
+  <meta property="og:description" content="Record one browser or Windows task, review the generated Agent Skill and replay it with new inputs. Download SkySkill or install it with a single prompt.">
+  <meta property="og:image" content="https://wind127.github.io/SkySkill/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://wind127.github.io/SkySkill/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wind127.github.io/SkySkill/zh/">
+  <link rel="alternate" hreflang="en" href="https://wind127.github.io/SkySkill/">
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" as="font" href="./jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sky" id="home">
+    <header class="wrap">
+      <a class="logo" href="#home"><img src="./mark.svg" alt="" width="35" height="35">SkySkill</a>
+      <nav aria-label="Main navigation">
+        <a href="#examples">Use cases</a>
+        <a href="#install">Get started</a>
+        <a href="https://github.com/wind127/SkySkill/blob/main/README.md">Docs</a>
+      </nav>
+      <div class="utilities">
+        <a class="lang" href="./zh/" lang="zh-CN"><svg><use href="#language"/></svg>中文</a>
+        <a class="repo" href="https://github.com/wind127/SkySkill">GitHub <svg><use href="#external"/></svg></a>
+      </div>
+    </header>
+    <main id="main" class="wrap hero">
+      <div class="intro">
+        <h1>Demonstrate once.<br>Automate forever.</h1>
+        <p>Same clicks, different data? Show SkySkill one task in your browser or a Windows app. It turns the steps into an editable Agent Skill you can run with new inputs.</p>
+        <div class="actions">
+          <a class="button primary" href="#install" data-copy="prompt"><svg><use href="#copy"/></svg><span>Copy setup prompt</span></a>
+          <a class="button ghost" href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip"><svg><use href="#down"/></svg>Windows ZIP</a>
+        </div>
+        <div class="aside"><a href="#install" data-show="unix">macOS &amp; Linux</a><span>No API key needed for the demo.</span></div>
+      </div>
+      <div class="showcase">
+        <img src="./flight.svg" class="plane" alt="">
+        <a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4" id="play" class="film" aria-label="Watch the demo (0:41)">
+          <img class="poster" src="./studio.png" alt="SkySkill Studio with a recorded trip planner and five steps" width="1440" height="920" fetchpriority="high">
+          <span class="watch"><svg viewBox="0 0 22 22"><path d="M5 3Q5 1 7 2l13 8q1.5 1 0 2L7 20Q5 21 5 19Z"/></svg>Watch the demo <time datetime="PT41S">0:41</time></span>
+        </a>
+      </div>
+    </main>
+  </div>
+  <section id="examples" class="wrap section">
+    <h2>What do you keep doing by hand?</h2>
+    <p class="lede">How operations teams, QA engineers and agent builders use the same recording.</p>
+    <div class="examples interactive">
+      <div class="choice" role="tablist" aria-label="Use cases" aria-orientation="vertical">
+        <button role="tab" aria-controls="brief" id="ops" aria-selected="true">
+          <small>Operations</small><strong>Fill out a form for every new booking</strong><span>Record a trip brief for Iceland with a map. For the next booking, change the title, choose Kyoto and turn the map off. Three new inputs are enough to replay the same five steps.</span>
+        </button>
+        <button role="tab" aria-controls="verify" id="qa" aria-selected="false" tabindex="-1">
+          <small>Quality assurance</small><strong>Recheck the result after a redesign</strong><span>A button can keep its old ID and do something different. Test with new values and check the final message. SkySkill stops if the control is ambiguous or the expected result is missing.</span>
+        </button>
+        <button role="tab" aria-controls="skill" id="builder" aria-selected="false" tabindex="-1">
+          <small>Agent builders</small><strong>Teach each new agent where to click</strong><span>Share the generated instructions, typed inputs and runnable workflow in a five-file ZIP. Another agent can review and adapt it. The recording stays on your computer.</span>
+        </button>
+      </div>
+      <div class="artifact">
+        <div id="brief" role="tabpanel" aria-labelledby="ops">
+          <img src="./replay.svg" width="1240" height="396" loading="lazy" alt="One skill takes a trip from Iceland with a map to Kyoto without a map">
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/examples/inputs.json">Inspect example inputs <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="verify" role="tabpanel" aria-labelledby="qa" hidden>
+          <h3>Synthetic browser tests</h3>
+          <div class="metric"><strong>14/14</strong> Replays gave the expected result</div>
+          <div class="metric"><strong>7/7</strong> Injected errors stopped at the right step</div>
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/docs/evaluation.md">Read the benchmark <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="skill" role="tabpanel" aria-labelledby="builder" hidden>
+          <div class="code"><b>plan-field-trip / SKILL.md</b><pre>1. `s01` `Fill Trip title` with `trip_title`.
+2. `s02` `Choose Region` with `region`.
+3. `s03` `Set Include a map` with `include_a_map`.
+4. `s04` `Click Preview brief`.
+5. `s05` `Check that status is visible` containing the supplied `trip_title`.</pre></div>
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/examples/plan-field-trip/SKILL.md">Open the full skill <svg><use href="#external"/></svg></a>
+          <a href="https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip">Download ZIP <svg><use href="#down"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="setup" id="install">
+    <div class="wrap section">
+      <h2>Run SkySkill locally</h2>
+      <p class="lede">Choose one way to start. The first launch downloads dependencies. The practice workflow runs offline.</p>
+      <div class="setup-grid">
+        <div class="interactive instructions">
+          <div class="platforms" role="tablist" aria-label="Setup method">
+            <button role="tab" aria-selected="true" aria-controls="agent-setup" id="agent">AI agent</button>
+            <button role="tab" aria-selected="false" aria-controls="win-setup" id="windows" tabindex="-1">Windows</button>
+            <button role="tab" aria-selected="false" aria-controls="unix-setup" id="unix" tabindex="-1">macOS / Linux</button>
+          </div>
+          <div id="agent-setup" role="tabpanel" aria-labelledby="agent">
+            <p>Paste this into Codex or another agent that can run commands on your computer.</p>
+            <pre id="prompt" tabindex="0">Install, run the demo and launch.
+https://github.com/wind127/SkySkill</pre>
+            <button class="button primary" data-copy="prompt"><svg><use href="#copy"/></svg><span>Copy setup prompt</span></button>
+          </div>
+          <div id="win-setup" role="tabpanel" aria-labelledby="windows" hidden>
+            <p>Extract the entire ZIP and double-click Start-SkySkill.cmd. Keep the terminal open. No Python setup is required.</p>
+            <a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip" class="button primary"><svg><use href="#down"/></svg>Download for Windows x64</a>
+            <p class="note">27 MB ZIP. First launch downloads about 122 MiB with Edge available. If a browser is needed, add about 316 MiB.</p>
+          </div>
+          <div id="unix-setup" role="tabpanel" aria-labelledby="unix" hidden>
+            <p><a href="https://github.com/wind127/SkySkill/archive/refs/heads/main.zip">Download source <svg><use href="#down"/></svg></a></p>
+            <p>Extract the ZIP. Open a terminal in the project folder and run this command. Requires uv or Python 3.10+ with venv and pip.</p>
+            <pre id="command" tabindex="0">sh start.sh</pre>
+            <button class="button primary" data-copy="command"><svg><use href="#copy"/></svg><span>Copy command</span></button>
+          </div>
+        </div>
+        <div class="practice">
+          <h3>Once Studio opens</h3>
+          <p>Choose “Plan a field trip” and “Test run”. Run with the sample values and look for “Result verified”.</p>
+          <p class="note">Use one site or one supported Windows window per workflow. Real actions need review. Inspect labels and images before sharing.</p>
+          <a href="https://github.com/wind127/SkySkill/blob/main/INSTALL.md">Installation help <svg><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap">
+    <div><a class="logo" href="#home"><img src="./mark.svg" width="25" height="25" alt="">SkySkill</a>
+    <span>Independent open-source project</span></div>
+    <div><a href="https://github.com/wind127/SkySkill/releases/latest">v0.1.1</a><a href="https://github.com/wind127/SkySkill/blob/main/SECURITY.md">Privacy</a><a href="https://github.com/wind127/SkySkill/blob/main/LICENSE">MIT license</a><a href="https://github.com/wind127/SkySkill">GitHub</a></div>
+  </footer>
+  <dialog id="theater" aria-labelledby="movie-title">
+    <div class="player-head">
+      <h2 id="movie-title">From an Iceland recording to a Kyoto replay</h2>
+      <button class="close" aria-label="Close video"><svg><use href="#plus"/></svg></button>
+    </div>
+    <video id="movie" controls playsinline preload="none" data-src="./studio.mp4" width="1440" height="920">
+      <track kind="captions" srclang="en" label="English" data-src="./en.vtt" default>
+    </video>
+    <div class="player-foot"><span>Recorded in Studio with sample data. The wait for replay is shortened.</span><a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4">Download video</a></div>
+  </dialog>
+  <div role="status" class="message" data-copied="Copied" data-pasted="Paste the prompt into a local coding agent, such as Codex." data-manual="Text selected. Copy it with your keyboard." aria-live="polite"></div>
+</body>
+</html>

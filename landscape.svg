@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="310" viewBox="0 0 1600 310" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far"><stop stop-color="#94bde2"/><stop offset=".69" stop-color="#aac6df"/><stop offset="1" stop-color="#edada9"/></linearGradient>
+    <linearGradient id="next"><stop stop-color="#709bc9"/><stop offset=".63" stop-color="#7aa6cc"/><stop offset="1" stop-color="#aa839d"/></linearGradient>
+    <linearGradient id="near"><stop stop-color="#406e9d"/><stop offset=".6" stop-color="#527da6"/><stop offset="1" stop-color="#6c6085"/></linearGradient>
+    <linearGradient id="front"><stop stop-color="#194673"/><stop offset="1" stop-color="#303f6d"/></linearGradient>
+    <path id="tree" d="M0 0 13-40 6-37 17-64 10-61 21-92 33-61 26-64 36-37 30-40 43 0Z"/>
+    <g id="grove">
+      <use xlink:href="#tree" transform="translate(0 -8) scale(.6 .85)"/>
+      <use xlink:href="#tree" transform="translate(19 3) scale(.28 .43)"/>
+      <use xlink:href="#tree" transform="translate(27 2) scale(.45 .63)"/>
+      <use xlink:href="#tree" transform="translate(43 11) scale(.63 .87)"/>
+      <use xlink:href="#tree" transform="translate(60 8) scale(.8 1.1)"/>
+      <use xlink:href="#tree" transform="translate(85 6) scale(.49 .76)"/>
+      <use xlink:href="#tree" transform="translate(103 8) scale(.34 .52)"/>
+    </g>
+  </defs>
+  <path fill="#fff1da" d="M1432 213a80 80 0 1 1 160 0Z"/>
+  <path fill="url(#far)" opacity=".57" d="M0 108 30 93 112 146 210 119 284 171 339 152 435 196 505 155 523 164 598 136 612 138 696 94 787 138 855 114 926 169 1043 122 1142 191 1365 148 1497 78 1600 154V310H0Z"/>
+  <path fill="#f5fbff" d="M555 152 598 136 612 138 696 94 787 138 735 125 718 128 690 107 662 136 670 119 630 145 598 143 588 148Z"/>
+  <path fill="url(#far)" d="M0 120 64 149 155 133 222 165 309 143 379 187 469 142 533 195 612 156 706 180 818 132 880 175 948 150 994 124 1130 187 1224 137 1389 210 1503 92 1551 102 1600 49V310H0Z"/>
+  <path fill="#fff7ee" d="M1399 200 1503 92 1551 102 1600 49V79L1590 74 1548 132 1540 115 1519 123 1502 104 1491 129 1498 109 1484 128 1474 128 1428 184Z"/>
+  <path fill="#ecf8ff" d="M413 170 469 142 533 195 487 167 470 154 460 165 465 149 453 160Z"/>
+  <path fill="url(#next)" d="M0 31 41 76 52 67 109 128 136 120 196 156 256 148 330 199 437 169 516 213 599 197 676 152 753 201 884 173 934 201 1069 152 1153 171 1293 231 1415 151 1516 161 1600 119V310H0Z"/>
+  <path fill="#e4f1ff" d="M0 31 41 76 52 67 109 128 136 120 196 156 142 140 136 128 125 138 109 135 97 125 52 83 55 98 37 85 10 61 18 83 0 70Z"/>
+  <path fill="url(#near)" opacity=".64" d="M0 94 134 145q150 35 244 91l126 10 85-31 101 6 95 17 118 22 167-60 105 23 120-19 136 34 203-130v208H0Z"/>
+  <path fill="#bddbef" d="M528 234q137-16 250 0t268-4l234 36-339 44H588Z"/>
+  <path fill="#e9f7ff" opacity=".62" d="m603 248 132-4 65 4zm215 12 207-3-92 6z"/>
+  <path fill="url(#near)" d="M0 93q142 93 202 96 179 5 288 57t292 37Q968 237 1108 240t296-44q127-56 196-64v178H0Z"/>
+  <g fill="#42719f">
+    <use xlink:href="#grove" transform="translate(108 184) scale(.6) rotate(9)"/>
+    <use xlink:href="#grove" transform="translate(210 197) scale(.45) rotate(3)"/>
+    <use xlink:href="#grove" transform="translate(293 208) scale(.34) rotate(9)"/>
+  </g>
+  <path fill="url(#front)" d="M0 190q95 42 228 45t325 46q111 25 284 11 186-12 323-21 112-6 243-38 84-20 197-82v167H0Z"/>
+  <g fill="#194673">
+    <use xlink:href="#grove" transform="translate(-7 226) scale(1.17 1.35) rotate(12)"/>
+    <use xlink:href="#grove" transform="translate(129 228) scale(.74 .91) rotate(8)"/>
+    <use xlink:href="#grove" transform="translate(218 245) scale(.55) rotate(3)"/>
+  </g>
+  <g fill="#303f6d">
+    <use xlink:href="#grove" transform="translate(1603 183) scale(-1.01 1.54) rotate(13)"/>
+    <use xlink:href="#grove" transform="translate(1511 211) scale(-.85 1.05) rotate(17)"/>
+    <use xlink:href="#grove" transform="translate(1429 230) scale(-.51 .72) rotate(14)"/>
+    <use xlink:href="#grove" transform="translate(1374 246) scale(-.56 .34) rotate(9)"/>
+  </g>
+</svg>

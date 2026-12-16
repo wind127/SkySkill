@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SkySkill — 演示一次，让 Agent 学会你的操作</title>
+  <meta name="description" content="把网页或 Windows 操作演示变成可复用的 Agent Skill。查看实机演示，复制一句部署提示词，或下载 Windows 启动包。">
+  <meta name="theme-color" content="#e5f3ff">
+  <meta property="og:title" content="SkySkill — 演示一次，让 Agent 学会你的操作">
+  <meta property="og:description" content="把网页或 Windows 操作演示变成可复用的 Agent Skill。查看实机演示，复制一句部署提示词，或下载 Windows 启动包。">
+  <meta property="og:image" content="https://wind127.github.io/SkySkill/studio.zh-CN.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://wind127.github.io/SkySkill/zh/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wind127.github.io/SkySkill/zh/">
+  <link rel="alternate" hreflang="en" href="https://wind127.github.io/SkySkill/">
+  <link rel="icon" href="../mark.svg">
+  <link rel="preload" as="font" href="../jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="sky" id="home">
+    <header class="wrap">
+      <a class="logo" href="#home"><img src="../mark.svg" alt="" width="35" height="35">SkySkill</a>
+      <nav aria-label="主导航">
+        <a href="#examples">使用场景</a>
+        <a href="#install">开始使用</a>
+        <a href="https://github.com/wind127/SkySkill/blob/main/README.zh-CN.md">文档</a>
+      </nav>
+      <div class="utilities">
+        <a class="lang" href="../" lang="en"><svg><use href="#language"/></svg>English</a>
+        <a class="repo" href="https://github.com/wind127/SkySkill">GitHub <svg><use href="#external"/></svg></a>
+      </div>
+    </header>
+    <main id="main" class="wrap hero">
+      <div class="intro">
+        <h1>演示一次，<br>往后自动执行。</h1>
+        <p>同一张表，每次只换几个值？在网页或 Windows 应用里演示一遍，SkySkill 就能提取操作步骤和参数，生成可复用的 Agent Skill。</p>
+        <div class="actions">
+          <a class="button primary" href="#install" data-copy="prompt"><svg><use href="#copy"/></svg><span>复制部署提示词</span></a>
+          <a class="button ghost" href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip"><svg><use href="#down"/></svg>Windows 启动包</a>
+        </div>
+        <div class="aside"><a href="#install" data-show="unix">macOS 与 Linux</a><span>练习无需 API 密钥。</span></div>
+      </div>
+      <div class="showcase">
+        <img src="../flight.svg" class="plane" alt="">
+        <a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4" id="play" class="film" aria-label="观看演示 (0:41)">
+          <img class="poster" src="../studio.zh-CN.png" alt="SkySkill 工作台显示旅行简报录屏和五个步骤" width="1280" height="839" fetchpriority="high">
+          <span class="watch"><svg viewBox="0 0 22 22"><path d="M5 3Q5 1 7 2l13 8q1.5 1 0 2L7 20Q5 21 5 19Z"/></svg>观看演示 <time datetime="PT41S">0:41</time></span>
+        </a>
+      </div>
+    </main>
+  </div>
+  <section id="examples" class="wrap section">
+    <h2>还有哪些步骤，你每天都要重复？</h2>
+    <p class="lede">同一次旅行简报演示，运营人员、测试工程师和 Agent 开发者都能复用。</p>
+    <div class="examples interactive">
+      <div class="choice" role="tablist" aria-label="使用场景" aria-orientation="vertical">
+        <button role="tab" aria-controls="brief" id="ops" aria-selected="true">
+          <small>运营录入</small><strong>同一张表，换个项目又要填一次</strong><span>第一次做冰岛简报，勾选地图。下次把标题换成「春日手记」，目的地选京都，取消地图。只改三个参数，就能重放原来的五个步骤。</span>
+        </button>
+        <button role="tab" aria-controls="verify" id="qa" aria-selected="false" tabindex="-1">
+          <small>软件测试</small><strong>页面改版，又得从头检查一遍</strong><span>按钮的 ID 没变，功能却可能变了。用新数据重放，再核对结果文字。控件不唯一或结果不符时，SkySkill 会停在对应步骤。</span>
+        </button>
+        <button role="tab" aria-controls="skill" id="builder" aria-selected="false" tabindex="-1">
+          <small>Agent 开发</small><strong>换一个 Agent，又要解释每次点击</strong><span>把操作说明、参数定义和执行脚本一起导出。另一个 Agent 可以检查、修改和运行这五个文件，原始录屏留在你的电脑上。</span>
+        </button>
+      </div>
+      <div class="artifact">
+        <div id="brief" role="tabpanel" aria-labelledby="ops">
+          <img src="../replay.zh-CN.svg" width="1240" height="396" loading="lazy" alt="同一份技能从带地图的冰岛行程切换为不带地图的京都行程">
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/examples/inputs.json">查看输入样例 <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="verify" role="tabpanel" aria-labelledby="qa" hidden>
+          <h3>合成网页任务评测</h3>
+          <div class="metric"><strong>14/14</strong> 换参重放得到了预期结果</div>
+          <div class="metric"><strong>7/7</strong> 遇到故意引入的错误时在预期步骤停止</div>
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/docs/evaluation.md">评测方法与局限 <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div id="skill" role="tabpanel" aria-labelledby="builder" hidden>
+          <div class="code"><b>plan-field-trip / SKILL.md</b><pre>1. `s01` `Fill Trip title` with `trip_title`.
+2. `s02` `Choose Region` with `region`.
+3. `s03` `Set Include a map` with `include_a_map`.
+4. `s04` `Click Preview brief`.
+5. `s05` `Check that status is visible` containing the supplied `trip_title`.</pre></div>
+          <p><a href="https://github.com/wind127/SkySkill/blob/main/examples/plan-field-trip/SKILL.md">查看完整技能 <svg><use href="#external"/></svg></a>
+          <a href="https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip">下载技能包 <svg><use href="#down"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="setup" id="install">
+    <div class="wrap section">
+      <h2>在本机启动 SkySkill</h2>
+      <p class="lede">任选一种方式。首次启动需联网下载依赖，安装后即可离线练习。</p>
+      <div class="setup-grid">
+        <div class="interactive instructions">
+          <div class="platforms" role="tablist" aria-label="安装方式">
+            <button role="tab" aria-selected="true" aria-controls="agent-setup" id="agent">AI 助手</button>
+            <button role="tab" aria-selected="false" aria-controls="win-setup" id="windows" tabindex="-1">Windows</button>
+            <button role="tab" aria-selected="false" aria-controls="unix-setup" id="unix" tabindex="-1">macOS / Linux</button>
+          </div>
+          <div id="agent-setup" role="tabpanel" aria-labelledby="agent">
+            <p>将这段提示词发给 Codex 等能在你电脑上运行命令的 Agent。</p>
+            <pre id="prompt" tabindex="0">在本机安装，跑通示例后启动。
+https://github.com/wind127/SkySkill</pre>
+            <button class="button primary" data-copy="prompt"><svg><use href="#copy"/></svg><span>复制部署提示词</span></button>
+          </div>
+          <div id="win-setup" role="tabpanel" aria-labelledby="windows" hidden>
+            <p>完整解压启动包，双击 Start-SkySkill.cmd。无需预装 Python，使用期间请保持终端窗口开启。</p>
+            <a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip" class="button primary"><svg><use href="#down"/></svg>下载 Windows x64 版</a>
+            <p class="note">压缩包约 27 MB。首次启动还需下载约 122 MiB。如果没有可用的 Edge 或 Playwright Chromium，浏览器及配套工具还需约 316 MiB。</p>
+          </div>
+          <div id="unix-setup" role="tabpanel" aria-labelledby="unix" hidden>
+            <p><a href="https://github.com/wind127/SkySkill/archive/refs/heads/main.zip">下载源码包 <svg><use href="#down"/></svg></a></p>
+            <p>解压源码包，在项目目录打开终端，运行下方命令。需要 uv 或带 venv 和 pip 的 Python 3.10+。</p>
+            <pre id="command" tabindex="0">sh start.sh</pre>
+            <button class="button primary" data-copy="command"><svg><use href="#copy"/></svg><span>复制命令</span></button>
+          </div>
+        </div>
+        <div class="practice">
+          <h3>打开工作台后</h3>
+          <p>选择「制作旅行简报 → 试运行」，直接用示例参数执行。看到「结果检查通过」后，就能换一组输入再试。</p>
+          <p class="note">一次录制限一个网站或一个受支持的 Windows 窗口。真实操作前请审核步骤，分享前检查标签和画面。</p>
+          <a href="https://github.com/wind127/SkySkill/blob/main/INSTALL.md#中文安装">安装与排错 <svg><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap">
+    <div><a class="logo" href="#home"><img src="../mark.svg" width="25" height="25" alt="">SkySkill</a>
+    <span>独立开源项目</span></div>
+    <div><a href="https://github.com/wind127/SkySkill/releases/latest">v0.1.1</a><a href="https://github.com/wind127/SkySkill/blob/main/SECURITY.md">隐私说明</a><a href="https://github.com/wind127/SkySkill/blob/main/LICENSE">MIT 许可证</a><a href="https://github.com/wind127/SkySkill">GitHub</a></div>
+  </footer>
+  <dialog id="theater" aria-labelledby="movie-title">
+    <div class="player-head">
+      <h2 id="movie-title">从冰岛到京都，换参重放同一个技能</h2>
+      <button class="close" aria-label="关闭视频"><svg><use href="#plus"/></svg></button>
+    </div>
+    <video id="movie" controls playsinline preload="none" data-src="../studio.mp4" width="1440" height="920">
+      <track kind="captions" srclang="zh" label="简体中文" data-src="../zh.vtt" default>
+    </video>
+    <div class="player-foot"><span>演示使用内置示例数据，已缩短重放时的等待时间。</span><a href="https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4">下载视频</a></div>
+  </dialog>
+  <div role="status" class="message" data-copied="已复制" data-pasted="请粘贴到能在本机执行命令的 Agent 中，例如 Codex。" data-manual="已选中文字，请手动复制。" aria-live="polite"></div>
+</body>
+</html>
