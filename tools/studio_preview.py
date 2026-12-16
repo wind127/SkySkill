@@ -34,7 +34,7 @@ async def preview(folder: Path) -> None:
             async with async_playwright() as p:
                 browser = await p.chromium.launch()
                 page = await browser.new_page(
-                    viewport={"width": 1440, "height": 920}, locale="en-US"
+                    viewport={"width": 1440, "height": 920}, locale="en-US", reduced_motion="reduce"
                 )
                 page.on("pageerror", lambda err: print("JS", err))
                 page.on(
@@ -46,7 +46,7 @@ async def preview(folder: Path) -> None:
                 await page.wait_for_load_state("networkidle")
                 await page.screenshot(path=folder / "desktop.png", full_page=True)
                 await page.wait_for_selector("#movie")
-                await expect(page.locator("#movie")).to_have_js_property("readyState",4)
+                await expect(page.locator("#movie")).to_have_js_property("readyState", 4)
                 print(
                     "dimensions",
                     await page.evaluate(
@@ -60,7 +60,7 @@ async def preview(folder: Path) -> None:
                 await page.screenshot(path=folder / "result.png")
                 await page.locator("#submit").click()
                 await page.locator("[data-act=lang]").click()
-                await expect(page.locator("#movie")).to_have_js_property("readyState",4)
+                await expect(page.locator("#movie")).to_have_js_property("readyState", 4)
                 await page.set_viewport_size({"width": 1280, "height": 800})
                 await page.screenshot(path=folder / "zh.png", full_page=True)
                 await page.locator("[data-act=new]").click()
