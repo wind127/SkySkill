@@ -1,15 +1,13 @@
 """Exercise real UIA signals against an isolated, non-activating Win32 process."""
 
 import asyncio
-import subprocess
 import sys
-import uuid
-from pathlib import Path
 
 import pytest
 
 from skyskill.learn import learn, revise
 from skyskill.native import NativeCapture, Window, _pattern
+from skyskill.native_eval import fixture_window
 from skyskill.runtime import replay
 from skyskill.safety import SkySkillError
 
@@ -22,28 +20,17 @@ pytestmark = [
 @pytest.fixture
 def title():
     pytest.importorskip("pywinauto")
-    import win32con
-    import win32gui
-
-    label = "SkySkill native " + uuid.uuid4().hex
-    process = subprocess.Popen(
-        [sys.executable, str(Path(__file__).with_name("native_fixture.py")), label],
-        creationflags=subprocess.CREATE_NO_WINDOW,
-        stdout=subprocess.PIPE,
-        text=True,
-    )
-    try:
-        assert process.stdout.readline().strip() == "ready"
+    with fixture_window() as label:
         yield label
-    finally:
-        handle = win32gui.FindWindow(None, label)
-        if handle:
-            win32gui.PostMessage(handle, win32con.WM_CLOSE, 0, 0)
-        try:
-            process.wait(4)
-        except subprocess.TimeoutExpired:
-            process.terminate()
-            process.wait(4)
+
+
+async def test_native_benchmark():
+    from skyskill.evaluation import evaluate
+
+    pytest.importorskip("pywinauto")
+    result = await evaluate(quick=True, native=True)
+    assert result["status"] == "passed", result["native"]
+    assert result["native"]["passed"] == result["native"]["total"] == 8
 
 
 async def test_capture_and_replay(title, tmp_path):

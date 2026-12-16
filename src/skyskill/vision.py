@@ -283,7 +283,7 @@ def analyze(
         }
     try:
         with httpx.Client(
-            timeout=httpx.Timeout(240.0, connect=10.0),
+            timeout=httpx.Timeout(240.0 if cloud else 600.0, connect=10.0),
             follow_redirects=False,
             trust_env=False,
             transport=transport,

@@ -687,8 +687,8 @@ function analysisForm() {
     choice(t("Analysis method", "分析方式"), "provider", providers, available ? "local" : "rules") +
       (available
         ? `<div class="param-group" id="model-options">
-      ${field(t("Model ID", "模型名称"), "model", "", { attrs: 'maxlength="128"', placeholder: t("Optional for a local model", "本地模型可留空") })}
-      <div id="local-port">${field(t("Local server port", "本地服务端口"), "port", "8080", { type: "number", attrs: 'required min="1" max="65535"', hint: "127.0.0.1 · /v1/chat/completions" })}</div>
+      ${field(t("Model ID", "模型名称"), "model", catalogue.local?.model || "", { attrs: 'maxlength="128"', placeholder: t("Optional for a local model", "本地模型可留空") })}
+      <div id="local-port">${field(t("Local server port", "本地服务端口"), "port", String(catalogue.local?.port || 8080), { type: "number", attrs: 'required min="1" max="65535"' + (catalogue.local ? " readonly" : ""), hint: "127.0.0.1 · /v1/chat/completions" })}</div>
       <div><p>${t("Selected keyframes", "已选关键帧")}</p><div class="frame-preview" id="analysis-preview"></div></div>
       <div id="cloud" hidden>
         ${catalogue.openai ? check(t("Send these frames and control labels to OpenAI", "将这些关键帧和控件标签发送给 OpenAI"), "share", false, t("The API may charge for this request. Review the screenshots first.", "API 调用可能产生费用，请先检查画面。"), true) : helper("lock", t("Set OPENAI_API_KEY before launching Studio to use this provider.", "请在启动 Studio 前设置 OPENAI_API_KEY。"), "warning")}
@@ -731,7 +731,10 @@ function analysisForm() {
     if ($('[name="share"]')) $('[name="share"]').disabled = !cloud;
     $("#submit").disabled = cloud && (!catalogue.openai || !ready);
   }
-  select.onchange = state;
+  select.onchange = () => {
+    $('[name="model"]').value = select.value === "local" ? catalogue.local?.model || "" : "";
+    state();
+  };
   state();
   Promise.all(
     project.media.selection.map(async (i) => {
@@ -805,6 +808,17 @@ function recordForm(surface = "practice") {
           "关闭后只记录操作事件。视觉模型分析需要画面。",
         ),
       ) +
+      (catalogue.local
+        ? check(
+            t("Analyze automatically after recording", "录制完成后自动分析"),
+            "auto",
+            true,
+            t("Send up to two keyframes and labels to ", "最多发送两张关键帧和控件标签至本机的 ") +
+              catalogue.local.model +
+              " · 127.0.0.1:" +
+              catalogue.local.port,
+          )
+        : "") +
       helper(
         "shield-check",
         t(
@@ -820,11 +834,20 @@ function recordForm(surface = "practice") {
         window: data.get("window") || null,
         expected_id: data.get("expect") || null,
         video: data.has("video"),
+        auto_analyze: data.has("auto") && data.has("video"),
       });
       await watchRecording(result);
     },
     { glyph: "circle-dot" },
   );
+  if (catalogue.local) {
+    const video = $('[name="video"]'),
+      auto = $('[name="auto"]');
+    video.onchange = () => {
+      auto.disabled = !video.checked;
+      if (!video.checked) auto.checked = false;
+    };
+  }
 }
 async function watchRecording(status) {
   currentJob = status.id;
@@ -854,7 +877,13 @@ async function watchRecording(status) {
         modal.close();
         catalogue = await request("library");
         await openProject(state.id);
-        notify(t("Skill generated. Review your steps.", "技能已生成，请核对步骤。"));
+        if (state.warning) {
+          dialog(
+            t("Draft saved without AI changes", "草稿已保留，未应用 AI 修改"),
+            helper("circle-alert", esc(state.warning), "warning") +
+              `<p>${t("You can edit the draft now or use Analyze to try again.", "可以直接编辑草稿，或点击重新分析再次尝试。")}</p>`,
+          );
+        } else notify(t("Skill generated. Review your steps.", "技能已生成，请核对步骤。"));
         return;
       }
       $("#clock").textContent = humanTime(state.elapsed);
@@ -863,9 +892,14 @@ async function watchRecording(status) {
         paused: t("Paused", "已暂停"),
         recording: t("Recording", "录制中"),
         saving: t("Saving your draft…", "正在保存草稿…"),
+        analyzing: t("Analyzing locally. This can take a few minutes…", "正在本机分析，可能需要几分钟…"),
       }[state.state];
       $("#event-count").textContent = `${info} · ${state.count} ${t("events", "个事件")}`;
-      $("#submit").disabled = state.state === "saving";
+      $("#submit").disabled = ["saving", "analyzing"].includes(state.state);
+      if (state.state === "analyzing") {
+        $("#dialog-title").textContent = t("Learning from your recording", "正在学习演示流程");
+        $("#submit").textContent = t("Analyzing…", "分析中…");
+      }
       recordingTimer = setTimeout(poll, 550);
     } catch (e) {
       dialog(t("Recording stopped", "录制已停止"), helper("circle-alert", esc(e.message), "warning"));
@@ -994,7 +1028,7 @@ document.addEventListener("keydown", (e) => {
 async function start() {
   catalogue = await request("library");
   await openProject(catalogue.items[0].id);
-  if (["recording", "starting", "paused", "saving"].includes(catalogue.recording.state))
+  if (["recording", "starting", "paused", "saving", "analyzing"].includes(catalogue.recording.state))
     await watchRecording(catalogue.recording);
 }
 start().catch((e) => {

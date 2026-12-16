@@ -26,7 +26,7 @@ from starlette.routing import Route
 from . import __version__
 from .bundle import archive, load_trace, parse_object
 from .capture import WebCapture
-from .library import Changes, Library
+from .library import Changes, Library, fingerprint
 from .media import Recording
 from .models import Contract, SkillName, Source, StepId
 from .runtime import execute, preflight, replay
@@ -64,6 +64,12 @@ class NewRecording(Contract):
     window: str | None = Field(default=None, max_length=512)
     expected_id: str | None = Field(default=None, max_length=120)
     video: StrictBool = True
+    auto_analyze: StrictBool = False
+
+
+class LocalModel(Contract):
+    model: str = Field(min_length=1, max_length=128)
+    port: int = Field(default=8080, ge=1, le=65535)
 
 
 class Run(Contract):
@@ -84,8 +90,11 @@ class Analysis(Contract):
 
 
 class Recorder:
-    def __init__(self, library: Library):
+    def __init__(self, library: Library, local: LocalModel | None = None):
         self.library = library
+        self.local = local
+        self.analyzing = False
+        self.warning = ""
         self.job: asyncio.Task[None] | None = None
         self.key: str | None = None
         self.current: Recording | None = None
@@ -104,12 +113,15 @@ class Recorder:
                 state = "paused" if self.current.paused else "recording"
             if self.stop.is_set():
                 state = "saving"
+            if self.analyzing:
+                state = "analyzing"
         elif self.key:
             state = "error" if self.error else "ready"
         return {
             "id": self.key,
             "state": state,
             "error": self.error,
+            "warning": self.warning,
             "elapsed": self.current.elapsed if self.current else 0,
             "count": len(self.current.events) if self.current else 0,
         }
@@ -117,6 +129,8 @@ class Recorder:
     def start(self, options: NewRecording) -> None:
         if self.busy:
             raise SkySkillError("Finish the active recording first.")
+        if options.auto_analyze and (not self.local or not options.video):
+            raise SkySkillError("Automatic analysis requires video and a configured local model.")
         if options.window is not None:
             if sys.platform != "win32" or not options.window.strip() or options.url:
                 raise SkySkillError("Supply one exact Windows window title.")
@@ -129,6 +143,7 @@ class Recorder:
                 ) from None
         self.key = uuid4().hex
         self.error = ""
+        self.warning = ""
         self.stop = asyncio.Event()
         self.job = asyncio.create_task(self._record(self.key, options))
 
@@ -162,7 +177,28 @@ class Recorder:
                         await cap.finish()
                     finally:
                         await cap.abort()
-            self.library.compile(key, options.name)
+            draft = self.library.compile(key, options.name)
+            if options.auto_analyze and self.local:
+                self.analyzing = True
+                try:
+                    annotated = await asyncio.to_thread(
+                        analyze,
+                        folder,
+                        draft.name,
+                        provider="local",
+                        model=self.local.model,
+                        port=self.local.port,
+                        frame_limit=2,
+                    )
+                    # Do not replace edits made in another tab during inference.
+                    self.library.load(key, fingerprint(draft))
+                    self.library.save(key, annotated, draft)
+                except SkySkillError as exc:
+                    self.warning = str(exc)
+                except Exception:
+                    self.warning = "Local vision failed. The original draft was preserved."
+                finally:
+                    self.analyzing = False
         except SkySkillError as exc:
             self.error = str(exc)
         except Exception:
@@ -184,11 +220,11 @@ async def body(request: Request) -> dict[str, Any]:
     return parse_object(bytes(data))
 
 
-def create_app(root: Path, token: str, host: str) -> Starlette:
+def create_app(root: Path, token: str, host: str, *, local: LocalModel | None = None) -> Starlette:
     if len(token) < 24:
         raise ValueError("A session secret is required.")
     library = Library(root)
-    recorder = Recorder(library)
+    recorder = Recorder(library, local)
     work = asyncio.Lock()
 
     async def asset(request: Request) -> Response:
@@ -206,6 +242,7 @@ def create_app(root: Path, token: str, host: str) -> Starlette:
                 "version": __version__,
                 "windows": sys.platform == "win32" and find_spec("pywinauto") is not None,
                 "openai": bool(os.environ.get("OPENAI_API_KEY")),
+                "local": local.model_dump() if local else None,
                 "recording": recorder.status(),
             }
         )
@@ -214,7 +251,7 @@ def create_app(root: Path, token: str, host: str) -> Starlette:
         if request.method == "POST":
             data = await body(request)
             if "finish" in data:
-                if not recorder.busy or data["finish"] != recorder.key:
+                if not recorder.busy or recorder.analyzing or data["finish"] != recorder.key:
                     raise SkySkillError("No matching active recording.")
                 recorder.stop.set()
             else:
@@ -281,6 +318,8 @@ def create_app(root: Path, token: str, host: str) -> Starlette:
                         result = report.model_dump(exclude_none=True)
                     return JSONResponse(result)
                 options = Analysis.model_validate(data)
+                if options.provider == "local" and local and options.port != local.port:
+                    raise SkySkillError("Use the configured local model port.")
                 old = library.load(key, options.revision)
                 draft = await asyncio.to_thread(
                     analyze,
@@ -367,14 +406,16 @@ def create_app(root: Path, token: str, host: str) -> Starlette:
     return app
 
 
-def serve(root: Path, port: int = 0, open_browser: bool = True) -> None:
+def serve(
+    root: Path, port: int = 0, open_browser: bool = True, *, local: LocalModel | None = None
+) -> None:
     if not 0 <= port <= 65535:
         raise SkySkillError("Choose a valid port.")
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", port))
         host = f"127.0.0.1:{sock.getsockname()[1]}"
         token = secrets.token_urlsafe(32)
-        app = create_app(root, token, host)
+        app = create_app(root, token, host, local=local)
         link = f"http://{host}/#{token}"
         print("SkySkill Studio • private local link (keep it on this device)", flush=True)
         print(link, flush=True)

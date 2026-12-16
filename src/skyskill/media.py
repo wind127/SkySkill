@@ -35,6 +35,7 @@ class Recording:
         self.events: list[Event] = []
         self.frames: list[Frame] = []
         self.closed = False
+        self._duration: int | None = None
         self._last: Image.Image | None = None
         self._previous: bytes | None = None
         self._count = 0
@@ -66,6 +67,8 @@ class Recording:
 
     @property
     def elapsed(self) -> int:
+        if self._duration is not None:
+            return self._duration
         return max(0, int(((self.hold or time.monotonic()) - self.start) * 1000))
 
     @property
@@ -133,6 +136,7 @@ class Recording:
 
     def close(self) -> None:
         if not self.closed:
+            self._duration = self.elapsed
             self.closed = True
             if self._stream is not None:
                 self._stream.close()

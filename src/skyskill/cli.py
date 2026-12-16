@@ -90,6 +90,9 @@ def parser() -> argparse.ArgumentParser:
     app.add_argument("--version", action="version", version=f"SkySkill {__version__}")
     sub = app.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local capabilities")
+    sub.add_parser(
+        "practice-window", help="Open an offline Win32 form to demonstrate a desktop task"
+    )
     controls = sub.add_parser(
         "controls", help="List visible UI Automation controls for one Windows app"
     )
@@ -97,6 +100,12 @@ def parser() -> argparse.ArgumentParser:
     studio = sub.add_parser("studio", help="Open the local recording and review studio")
     studio.add_argument("--data", type=Path, default=HOME / "studio")
     studio.add_argument("--port", type=int, default=0, help="Use a free port by default")
+    studio.add_argument(
+        "--local-model", help="Offer automatic post-record analysis with this local model"
+    )
+    studio.add_argument(
+        "--local-port", type=int, default=8080, help="Model server port on 127.0.0.1"
+    )
     studio.add_argument(
         "--no-open",
         action="store_true",
@@ -165,6 +174,9 @@ def parser() -> argparse.ArgumentParser:
         "--local-vision", action="store_true", help="Include a real local model evaluation"
     )
     evaluation.add_argument("--local-port", type=int, default=8080)
+    evaluation.add_argument(
+        "--native", action="store_true", help="Also exercise an isolated Windows practice form"
+    )
     evaluation.add_argument("--model", default="local")
     serve = sub.add_parser("mcp", help="Expose reviewed skills over MCP stdio")
     serve.add_argument("library", type=Path, help="Folder containing exported skill directories")
@@ -291,6 +303,11 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
     command = args.command
     if command == "doctor":
         return asyncio.run(doctor())
+    if command == "practice-window":
+        from .windows_practice import run
+
+        run()
+        return None
     if command == "controls":
         from .native import Window
 
@@ -304,9 +321,12 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
     if command == "demo":
         return asyncio.run(demo(args.out))
     if command == "studio":
-        from .studio import serve
+        from .studio import LocalModel, serve
 
-        serve(args.data, args.port, not args.no_open)
+        local = (
+            LocalModel(model=args.local_model, port=args.local_port) if args.local_model else None
+        )
+        serve(args.data, args.port, not args.no_open, local=local)
         return None
     if command == "mcp":
         from .agent import serve_mcp
@@ -320,6 +340,7 @@ def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
             evaluate(
                 quick=args.quick,
                 local_vision=args.local_vision,
+                native=args.native,
                 local_port=args.local_port,
                 model=args.model,
             )

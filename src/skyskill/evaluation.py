@@ -184,7 +184,12 @@ def safety_suite() -> dict[str, Any]:
 
 
 async def evaluate(
-    *, quick: bool = False, local_vision: bool = False, local_port: int = 8080, model: str = "local"
+    *,
+    quick: bool = False,
+    local_vision: bool = False,
+    local_port: int = 8080,
+    model: str = "local",
+    native: bool = False,
 ) -> dict[str, Any]:
     if quick and local_vision:
         raise SkySkillError("Use the full benchmark for local vision.")
@@ -200,6 +205,11 @@ async def evaluate(
         "safety": safety_suite(),
     }
     sections = ["extraction", "safety"]
+    if native:
+        from .native_eval import native_suite
+
+        result["native"] = await native_suite()
+        sections.append("native")
     if not quick:
         from .browser_eval import browser_suite
 

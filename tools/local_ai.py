@@ -1,4 +1,4 @@
-"""Run the opt-in vision suite against an existing local llama.cpp installation.
+"""Start Studio or run the benchmark with a temporary local vision server.
 
 No download, key or cloud service is needed. Only pass trusted executables and models.
 Run this from a SkySkill development environment with Chromium already installed.
@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import json
 import os
 import secrets
 import socket
@@ -21,7 +22,11 @@ from pathlib import Path
 import httpx
 
 from skyskill.bundle import json_bytes
+from skyskill.cli import HOME
 from skyskill.evaluation import evaluate
+
+PRIVATE = Path(__file__).resolve().parents[1] / ".skyskill"
+EXECUTABLE = "llama-server.exe" if sys.platform == "win32" else "llama-server"
 
 
 def digest(path: Path) -> str:
@@ -53,22 +58,59 @@ def wait_for_server(process: subprocess.Popen, port: int, key: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--server", type=Path, required=True, help="Path to llama-server")
-    parser.add_argument("--weights", type=Path, required=True, help="Vision model GGUF")
-    parser.add_argument("--projector", type=Path, required=True, help="Matching mmproj GGUF")
+    parser.add_argument(
+        "--server", type=Path, default=PRIVATE / "llama" / EXECUTABLE, help="Path to llama-server"
+    )
+    parser.add_argument(
+        "--weights",
+        type=Path,
+        default=PRIVATE / "models" / "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+        help="Vision model GGUF",
+    )
+    parser.add_argument(
+        "--projector",
+        type=Path,
+        default=PRIVATE / "models" / "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+        help="Matching mmproj GGUF",
+    )
     parser.add_argument("--model", default="Qwen3-VL-2B-Instruct")
     parser.add_argument("--threads", default=3, type=int)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--data", type=Path, default=HOME / "studio", help="Private Studio data directory"
+    )
+    parser.add_argument(
+        "--no-open", action="store_true", help="Print the private link without opening a tab"
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--test-studio",
+        action="store_true",
+        help="Run the opt-in Studio integration test with pytest",
+    )
+    mode.add_argument(
+        "--benchmark",
+        "--out",
+        dest="out",
+        type=Path,
+        help="Run the full benchmark instead of Studio",
+    )
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="Check startup, model access and shutdown without recording",
+    )
     args = parser.parse_args()
-    if args.out.exists():
+    if args.out and args.out.exists():
         parser.error("The report requires a new path.")
     if not 1 <= args.threads <= 64:
         parser.error("Choose 1-64 threads.")
     paths = {"server": args.server, "weights": args.weights, "projector": args.projector}
     if not all(p.is_file() for p in paths.values()):
-        parser.error("Supply existing llama-server, model and projector files.")
-    print("Computing SHA-256 for the executable and weights.", flush=True)
-    hashes = {name: digest(file) for name, file in paths.items()}
+        parser.error("Supply an existing llama-server, model and projector. See docs/vision.md.")
+    hashes = {}
+    if args.out:
+        print("Computing SHA-256 for the executable and weights.", flush=True)
+        hashes = {name: digest(file) for name, file in paths.items()}
     with closing(socket.socket()) as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -112,8 +154,41 @@ def main() -> int:
         command, env=env, creationflags=flags, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     )
     try:
+        print("Starting a local model on this device...", flush=True)
         wait_for_server(process, port, key)
         os.environ["SKYSKILL_LOCAL_KEY"] = key
+        if args.test_studio:
+            test = Path(__file__).resolve().parents[1] / "tests/test_live_studio.py"
+            return subprocess.run(
+                [sys.executable, "-I", "-m", "pytest", "-q", "--tb=short", str(test)],
+                env={
+                    **os.environ,
+                    "SKYSKILL_TEST_MODEL": args.model,
+                    "SKYSKILL_TEST_PORT": str(port),
+                },
+                check=False,
+            ).returncode
+        if args.check:
+            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False) as client:
+                rejected = client.get("/v1/models")
+                allowed = client.get("/v1/models", headers={"Authorization": f"Bearer {key}"})
+                allowed.raise_for_status()
+                ids = [item["id"] for item in allowed.json()["data"]]
+                if rejected.status_code not in {401, 403} or args.model not in ids:
+                    raise SystemExit(
+                        "The server must require authentication and expose the configured model."
+                    )
+                print(json.dumps({"status": "ready", "model": args.model, "authentication": True}))
+                return 0
+        if not args.out:
+            from skyskill.studio import LocalModel, serve
+
+            serve(
+                args.data,
+                open_browser=not args.no_open,
+                local=LocalModel(model=args.model, port=port),
+            )
+            return 0
         print(
             "Running the full benchmark on synthetic recordings. CPU inference may take minutes.",
             flush=True,

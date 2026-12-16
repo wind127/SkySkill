@@ -229,15 +229,36 @@ class Window:
             print_window = windll.user32.PrintWindow
             print_window.argtypes = (wintypes.HWND, wintypes.HDC, wintypes.UINT)
             print_window.restype = wintypes.BOOL
-            if not print_window(handle, buffer, 3):
-                raise SkySkillError("This app cannot supply its window image. Use --events-only.")
-            image = Image.frombytes(
-                "RGB", (w, h), ctypes.string_at(pixels, w * h * 4), "raw", "BGRX"
-            )
-        if max(ImageStat.Stat(image.resize((32, 32))).stddev) < 1.0:
-            raise SkySkillError("The window returned a blank image. Use --events-only.")
-        ox, oy = win32gui.ClientToScreen(handle, (0, 0))
+            before = self._private_boxes()
+            # An application can repaint between UIA updates, briefly returning
+            # an empty frame. Both variants of PrintWindow request client pixels only.
+            for attempt, flags in enumerate((3, 1, 3)):
+                if attempt:
+                    time.sleep(0.045)
+                if not self.available():
+                    raise SkySkillError("The selected window closed or was minimized.")
+                ctypes.memset(pixels, 0, w * h * 4)
+                if not print_window(handle, buffer, flags) or not windll.gdi32.GdiFlush():
+                    continue
+                image = Image.frombytes(
+                    "RGB", (w, h), ctypes.string_at(pixels, w * h * 4), "raw", "BGRX"
+                )
+                if max(ImageStat.Stat(image.resize((32, 32))).stddev) >= 1.0:
+                    break
+            else:
+                raise SkySkillError("No usable client image was returned. Use --events-only.")
+        if win32gui.GetClientRect(handle) != (0, 0, w, h):
+            raise SkySkillError("Window size changed during capture. Keep the size fixed.")
         draw = ImageDraw.Draw(image)
+        for box in before | self._private_boxes():
+            draw.rectangle(box, fill="#bdc9d4")
+        return image
+
+    def _private_boxes(self) -> set[tuple[int, int, int, int]]:
+        import win32gui
+
+        ox, oy = win32gui.ClientToScreen(self.handle, (0, 0))
+        boxes = set()
         for element in self.elements():
             if element.CurrentIsPassword or self.types.get(element.CurrentControlType) in {
                 "Edit",
@@ -251,16 +272,15 @@ class Window:
                     raise SkySkillError(
                         "An editable field has no reliable bounds. Use --events-only."
                     )
-                draw.rectangle(
+                boxes.add(
                     (
                         rect.left - ox - 3,
                         rect.top - oy - 3,
                         rect.right - ox + 3,
                         rect.bottom - oy + 3,
-                    ),
-                    fill="#bdc9d4",
+                    )
                 )
-        return image
+        return boxes
 
 
 class NativeEvents:
@@ -348,10 +368,10 @@ class NativeDriver:
         until = time.monotonic() + self.timeout_ms / 1000
         while True:
             element = self.window.find(step.target)
-            if element and element.CurrentIsEnabled:
+            if element and element.CurrentIsEnabled and not element.CurrentIsOffscreen:
                 break
             if time.monotonic() >= until:
-                raise SkySkillError("Missing or disabled native control.")
+                raise SkySkillError("Missing, hidden or disabled native control.")
             await asyncio.sleep(0.1)
         if element.CurrentIsPassword:
             raise SkySkillError("Private native field.")
@@ -359,12 +379,21 @@ class NativeDriver:
             _pattern(element, "Invoke").Invoke()
         elif step.op == "toggle" and step.param:
             toggle = _pattern(element, "Toggle")
-            if bool(toggle.CurrentToggleState) != params[step.param]:
+            state = toggle.CurrentToggleState
+            if state not in (0, 1):
+                raise SkySkillError("Unable to set an indeterminate native checkbox.")
+            if bool(state) != params[step.param]:
                 toggle.Toggle()
-            if bool(toggle.CurrentToggleState) != params[step.param]:
+            if toggle.CurrentToggleState != int(params[step.param]):
                 raise SkySkillError("Toggle state did not match.")
         elif step.op == "fill" and step.param and step.target.role in {"Edit", "Document"}:
-            _pattern(element, "Value").SetValue(str(params[step.param]))
+            entry = _pattern(element, "Value")
+            text = str(params[step.param])
+            entry.SetValue(text)
+            while entry.CurrentValue.replace("\r\n", "\n") != text.replace("\r\n", "\n"):
+                if time.monotonic() >= until:
+                    raise SkySkillError("The native field did not retain the requested value.")
+                await asyncio.sleep(0.05)
         elif step.op == "verify":
             while element.CurrentIsOffscreen or (
                 step.contains and str(params[step.contains]) not in element.CurrentName
