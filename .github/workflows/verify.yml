@@ -1,0 +1,55 @@
+name: Verify SkySkill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+      PLAYWRIGHT_SKIP_BROWSER_GC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.28"
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - name: Install Chromium and Linux libraries
+        if: runner.os == 'Linux'
+        run: uv run --no-sync python -m playwright install --with-deps chromium
+      - name: Install Chromium on Windows
+        if: runner.os == 'Windows'
+        run: uv run --no-sync python -m playwright install chromium
+      - run: uv run --no-sync ruff check src tests tools
+      - run: uv run --no-sync ruff format --check src tests tools
+      - run: uv run --no-sync mypy src/skyskill
+      - run: uv run --no-sync python tools/generated.py --check
+      - run: uv run --no-sync skyskill doctor
+      - name: Run tests and offline benchmark
+        run: uv run --no-sync python -m pytest -q --tb=short --cov=skyskill --cov-report=term
+      - name: Exercise the distribution
+        run: uv build
+      - run: uv run --no-sync python tools/package_release.py --check-only
