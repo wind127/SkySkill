@@ -1,0 +1,120 @@
+[
+  {
+    "id": "search-enter",
+    "events": [["focus","Query"],["fill","Query"],["fill","Query"],["press","Query","Enter"],["verify","Results"]],
+    "actions": ["fill Query","press:Enter Query","verify Results"],
+    "parameters": {"query":"text"},
+    "gates": ["s02"]
+  },
+  {
+    "id": "profile-editor",
+    "events": [["scroll",""],["click","Display name"],["fill","Display name"],["focus","Email"],["fill","Email","email"],["click","Save changes"],["verify","Confirmation"]],
+    "actions": ["fill Display name","fill Email","click Save changes","verify Confirmation"],
+    "parameters": {"display_name":"text","email":"email"},
+    "gates": ["s03"]
+  },
+  {
+    "id": "corrected-date",
+    "events": [["fill","Departure","date"],["fill","Departure","date"],["fill","Return","date"],["click","Find routes"]],
+    "actions": ["fill Departure","fill Return","click Find routes"],
+    "parameters": {"departure":"date","return":"date"}
+  },
+  {
+    "id": "multiple-choice",
+    "events": [["select","Country"],["select","Country"],["select","City"],["toggle","Include stops"],["toggle","Include stops"],["click","Preview"]],
+    "actions": ["select Country","select City","toggle Include stops","click Preview"],
+    "parameters": {"country":"option","city":"option","include_stops":"boolean"}
+  },
+  {
+    "id": "multilingual",
+    "events": [["fill",{"label":"项目名","element_id":"project"}],["fill",{"label":"备注","element_id":"note"},"multiline"],["click","提交表单"],["verify","完成"]],
+    "actions": ["fill 项目名","fill 备注","click 提交表单","verify 完成"],
+    "parameters": {"project":"text","note":"multiline"},
+    "gates": ["s03"]
+  },
+  {
+    "id": "anonymous-chinese-inputs",
+    "events": [["fill","城市"],["fill","景点"],["click","预览"]],
+    "actions": ["fill 城市","fill 景点","click 预览"],
+    "parameters": {"field":"text","field_2":"text"}
+  },
+  {
+    "id": "distinct-repeated-buttons",
+    "events": [["click","Next"],["click","Next"],["scroll",""],["click","Next"],["verify","Review"]],
+    "actions": ["click Next","click Next","click Next","verify Review"],
+    "parameters": {}
+  },
+  {
+    "id": "revisit-field",
+    "events": [["fill","Title"],["click","Preview"],["fill","Title"],["click","Preview"]],
+    "actions": ["fill Title","click Preview","fill Title","click Preview"],
+    "parameters": {"title":"text","title_2":"text"}
+  },
+  {
+    "id": "different-controls-same-label",
+    "events": [["fill",{"label":"Name","element_id":"origin"}],["fill",{"label":"Name","element_id":"destination"}],["click","Calculate"]],
+    "actions": ["fill Name","fill Name","click Calculate"],
+    "parameters": {"name":"text","name_2":"text"}
+  },
+  {
+    "id": "combobox-keys",
+    "events": [["fill","Station"],["press","Station","ArrowDown"],["press","Station","Enter"],["verify","Map"]],
+    "actions": ["fill Station","press:ArrowDown Station","press:Enter Station","verify Map"],
+    "parameters": {"station":"text"},
+    "gates": ["s03"]
+  },
+  {
+    "id": "numbers-and-units",
+    "events": [["fill","ItemCount","number"],["fill","Weight (kg)","number"],["select","Method"],["click","Estimate"]],
+    "actions": ["fill ItemCount","fill Weight (kg)","select Method","click Estimate"],
+    "parameters": {"item_count":"number","weight_kg":"number","method":"option"}
+  },
+  {
+    "id": "private-handoff",
+    "events": [["click","Start"],["review",""],["verify","Home"]],
+    "actions": ["click Start","review control","verify Home"],
+    "parameters": {},
+    "gates": ["s02"]
+  },
+  {
+    "id": "unsupported-canvas",
+    "events": [["click",{"role":"canvas"}],["click","Preview"]],
+    "actions": ["review canvas","click Preview"],
+    "parameters": {},
+    "gates": ["s01"]
+  },
+  {
+    "id": "opaque-submit",
+    "events": [["click",{"role":"button","name":"Done","submit":true}]],
+    "actions": ["click Done"],
+    "parameters": {},
+    "gates": ["s01"]
+  },
+  {
+    "id": "native-window",
+    "app": "Example.exe",
+    "events": [["fill",{"role":"Edit","label":"Project","automation_id":"1001"}],["toggle",{"role":"CheckBox","name":"Detailed","automation_id":"1002"}],["click",{"role":"Button","name":"Preview","automation_id":"1003"}],["verify",{"role":"Text","automation_id":"1004"}]],
+    "actions": ["fill Project","toggle Detailed","click Preview","verify 1004"],
+    "parameters": {"project":"text","detailed":"boolean"},
+    "gates": ["s03"]
+  },
+  {
+    "id": "non-latin-control-id",
+    "events": [["fill",{"role":"textbox","label":"審査","test_id":"userComment"},"multiline"],["click","Preview"]],
+    "actions": ["fill 審査","click Preview"],
+    "parameters": {"user_comment":"multiline"}
+  },
+  {
+    "id": "escape-then-retry",
+    "events": [["click","Filter"],["fill","Keyword"],["press","Keyword","Escape"],["click","Filter"],["fill","Keyword"],["verify","List"]],
+    "actions": ["click Filter","fill Keyword","press:Escape Keyword","click Filter","fill Keyword","verify List"],
+    "parameters": {"keyword":"text","keyword_2":"text"}
+  },
+  {
+    "id": "explicit-effect",
+    "events": [["fill","Message","multiline"],["click",{"role":"button","name":"Send invitation","test_id":"sendInvite"}]],
+    "actions": ["fill Message","click Send invitation"],
+    "parameters": {"message":"multiline"},
+    "gates": ["s02"]
+  }
+]

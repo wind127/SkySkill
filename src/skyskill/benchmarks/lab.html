@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>SkySkill local benchmark</title>
+<style>
+body{font:20px/1.45 "Segoe UI",sans-serif;color:#163459;margin:0;background:#f5f9ff}
+main{max-width:640px;margin:50px auto;background:white;padding:30px;border-top:6px solid #3568dd}
+h1{margin:0 0 24px;font-size:30px}
+label{display:block;font-size:17px;font-weight:600}
+input,button,select,textarea{font:inherit;padding:8px;margin:5px 0 15px;min-width:70%;border:1px solid #90adce;border-radius:5px;color:inherit}
+button{min-width:150px;background:#2b54ab;color:white;cursor:pointer}
+output{font-weight:bold;color:#216750}
+button:focus{outline:3px solid #2263eb}
+[hidden]{display:none}
+.shifted main{margin:10px 0 0 6%;width:72%;border-color:#984660}
+.shifted input,.shifted button,.shifted select,.shifted textarea{margin-left:10%;padding:12px}
+</style>
+<main>
+  <h1></h1>
+  <form>
+    <section id="catalog" hidden>
+      <label for="book-title">Book title</label><input type="search" id="book-title">
+      <button id="find">Look up</button>
+    </section>
+    <section id="parcel" hidden>
+      <label for="count">Parcels</label><input type="number" id="count" min="1">
+      <label for="kg">Weight</label><input type="number" id="kg" step="any" min="0">
+      <label for="delivery">Service</label><select id="delivery"><option>Economy</option><option>Priority</option><option>Express</option></select>
+      <button type="button" id="calc">Calculate total</button>
+    </section>
+    <section id="handoff" hidden>
+      <div id="part1"><label for="project">项目名</label><input id="project"><br>
+      <button type="button" id="continue">下一步</button></div>
+      <div id="part2" hidden><label for="note">备注</label><textarea id="note"></textarea><br>
+      <button type="button" id="preview">预览卡片</button></div>
+    </section>
+    <section id="schedule" hidden>
+      <label for="attendee">Attendee email</label><input type="email" id="attendee">
+      <label for="room">Room</label><input id="room">
+      <button type="button" id="schedule-preview">View schedule</button>
+    </section>
+    <section id="converter" hidden>
+      <p id="units"></p>
+      <label for="value">Value</label><input type="number" step="any" id="value">
+      <button type="button" id="convert">Convert</button>
+    </section>
+  </form>
+  <output role="status" hidden id="result"></output>
+</main>
+<script>
+const elements=Object.fromEntries([...document.querySelectorAll("[id]")].map(el=>[el.id,el]));
+const task=location.pathname.slice(1);
+document.querySelector("h1").textContent={
+  catalog:"Search the library catalogue",parcel:"Calculate parcel weight",
+  handoff:"工作交接 · 预览项目卡片",schedule:"Workshop schedule",
+  "panel-a":"Distance converter", "panel-b":"Temperature converter"
+}[task];
+const distance=task==="panel-a";
+elements[task.startsWith("panel-") ? "converter" : task].hidden=false;
+elements.units.textContent=distance ? "Miles to kilometers" : "Celsius to Fahrenheit";
+const show=value=>{
+  elements.result.textContent=value;
+  elements.result.hidden=false;
+};
+document.querySelector("form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const titles=["The Dispossessed","Small Things Like These","A Room of One's Own"];
+  const matched=titles.filter(title=>title.toLowerCase().includes(elements["book-title"].value.toLowerCase()));
+  show("Found "+matched.length+" · "+matched.join(", "));
+});
+elements.calc.onclick=()=>{
+  const total=Number(elements.count.value)*Number(elements.kg.value);
+  show("Total "+total+" kg · "+elements.delivery.value);
+};
+elements.continue.onclick=()=>{
+  elements.part1.hidden=true;
+  setTimeout(()=>elements.part2.hidden=false,160);
+};
+elements.preview.onclick=()=>show(elements.project.value+" · "+elements.note.value);
+elements["schedule-preview"].onclick=()=>show("Room "+elements.room.value+" · "+elements.attendee.value);
+elements.convert.onclick=()=> {
+  const value=Number(elements.value.value);
+  show(distance ? (value*1.609344).toFixed(2)+" kilometers" : (value*9/5+32)+" degrees Fahrenheit");
+};
+</script></html>
