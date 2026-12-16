@@ -1,0 +1,400 @@
+"""Small JSON-first command line for humans and other agents."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import platform
+import sys
+from datetime import datetime
+from importlib.util import find_spec
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from pydantic import ValidationError
+
+from . import __version__
+from .bundle import (
+    MAX_JSON,
+    archive,
+    check_skill,
+    json_bytes,
+    load_workflow,
+    parse_object,
+    read_object,
+    write_skill,
+)
+from .inputs import bind
+from .learn import learn, revise
+from .models import Workflow, check_slug
+from .runtime import preview, replay
+from .safety import DEMO_URL, SkySkillError, start_url
+from .vision import analyze
+
+HOME = Path.home() / ".skyskill"
+SAMPLE_INPUT = {"trip_title": "Spring notebook", "region": "Kyoto", "include_a_map": False}
+
+
+def _analysis_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--provider", choices=["rules", "local", "openai"], default="rules")
+    parser.add_argument("--model", help="Vision model ID. Required with OpenAI.")
+    parser.add_argument(
+        "--local-port", type=int, default=8080, help="Local chat completions server on 127.0.0.1"
+    )
+    parser.add_argument(
+        "--frames", type=int, default=4, help="Number of masked keyframes for vision (1-6)"
+    )
+    parser.add_argument(
+        "--share-frames",
+        action="store_true",
+        help="Allow sending selected frames and labels to OpenAI",
+    )
+    parser.add_argument("--intent", help="Override the learned task description")
+    parser.add_argument(
+        "--rename", metavar="OLD=NEW", action="append", default=[], help="Rename a parameter"
+    )
+    parser.add_argument(
+        "--verify",
+        metavar="STEP=PARAM",
+        action="append",
+        default=[],
+        help="Check result text against a bound input",
+    )
+    parser.add_argument(
+        "--drop", metavar="STEP", action="append", default=[], help="Omit a reviewed step ID"
+    )
+    parser.add_argument("--name", required=True, help="Skill directory name, e.g. plan-trip")
+    parser.add_argument(
+        "--out", type=Path, default=Path("skills"), help="Parent of the generated skill"
+    )
+
+
+def _capture_options(parser: argparse.ArgumentParser) -> None:
+    selectors = parser.add_mutually_exclusive_group()
+    selectors.add_argument(
+        "--url", help="Clean HTTPS start URL or HTTP on loopback. Defaults to offline Fieldnotes."
+    )
+    selectors.add_argument("--window", help="Exact title of an open Windows application")
+    parser.add_argument("--expect-id", help="AutomationId of a Windows result to check at the end")
+    parser.add_argument(
+        "--events-only", action="store_true", help="Skip screen recording and keyframe storage"
+    )
+
+
+def parser() -> argparse.ArgumentParser:
+    app = argparse.ArgumentParser(
+        prog="skyskill", description="Demonstrate once. Automate forever."
+    )
+    app.add_argument("--version", action="version", version=f"SkySkill {__version__}")
+    sub = app.add_subparsers(dest="command", required=True)
+    sub.add_parser("doctor", help="Check local capabilities")
+    studio = sub.add_parser("studio", help="Open the local recording and review studio")
+    studio.add_argument("--data", type=Path, default=HOME / "studio")
+    studio.add_argument("--port", type=int, default=0, help="Use a free port by default")
+    studio.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Print the private local link without opening a browser",
+    )
+    demo = sub.add_parser(
+        "demo", help="Record and replay an offline practice workflow with changed inputs"
+    )
+    demo.add_argument("--out", type=Path, default=Path("skyskill-demo"))
+    teach = sub.add_parser("teach", help="Demonstrate once and export a skill immediately")
+    _capture_options(teach)
+    _analysis_options(teach)
+    teach.add_argument(
+        "--recording",
+        type=Path,
+        help="Private evidence folder. Defaults to ~/.skyskill/recordings/…",
+    )
+    record = sub.add_parser("record", help="Record a new private demonstration")
+    _capture_options(record)
+    record.add_argument("--out", type=Path, required=True, help="New private recording directory")
+    collect = sub.add_parser("learn", help="Compile a recording into a skill")
+    collect.add_argument("recording", type=Path)
+    _analysis_options(collect)
+    build = sub.add_parser("build", help="Rebuild a reviewed workflow.json into a fresh directory")
+    build.add_argument("workflow", type=Path)
+    build.add_argument("--out", type=Path, required=True)
+    for name, help_text in (
+        ("check", "Validate all bundle files without running them"),
+        ("pack", "Export only the five allowlisted files"),
+        ("run", "Preview a skill or explicitly apply it"),
+    ):
+        command = sub.add_parser(name, help=help_text)
+        command.add_argument("skill", type=Path)
+        if name == "run":
+            command.add_argument(
+                "--input", metavar="FILE", help="Read parameters from a JSON file or - for stdin"
+            )
+            command.add_argument(
+                "--apply", action="store_true", help="Perform the actions. Defaults to a preview."
+            )
+            command.add_argument(
+                "--approve",
+                metavar="STEP",
+                action="append",
+                default=[],
+                help="Approve one flagged step",
+            )
+            command.add_argument("--window", help="Exact open Windows window title at replay time")
+            command.add_argument(
+                "--headed", action="store_true", help="Show Chromium while running"
+            )
+            command.add_argument("--timeout-ms", type=int, default=5000)
+        elif name == "pack":
+            command.add_argument("--out", type=Path, help="New ZIP file")
+    evaluation = sub.add_parser("eval", help="Run the included reproducible benchmark")
+    evaluation.add_argument("--out", type=Path, help="Save a JSON report")
+    evaluation.add_argument(
+        "--quick", action="store_true", help="Skip the Chromium integration cases"
+    )
+    evaluation.add_argument(
+        "--local-vision", action="store_true", help="Include a real local model evaluation"
+    )
+    evaluation.add_argument("--local-port", type=int, default=8080)
+    evaluation.add_argument("--model", default="local")
+    serve = sub.add_parser("mcp", help="Expose reviewed skills over MCP stdio")
+    serve.add_argument("library", type=Path, help="Folder containing exported skill directories")
+    serve.add_argument(
+        "--allow-demo", action="store_true", help="Also allow execution in offline Fieldnotes"
+    )
+    return app
+
+
+def _pairs(values: list[str]) -> dict[str, str]:
+    pairs: dict[str, str] = {}
+    for value in values:
+        left, sep, right = value.partition("=")
+        if not sep or not left or not right or left in pairs:
+            raise SkySkillError("Supply unique NAME=VALUE pairs.")
+        pairs[left] = right
+    return pairs
+
+
+def _new_file(path: Path, content: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("xb") as stream:
+            stream.write(content)
+    except FileExistsError:
+        raise SkySkillError("Output already exists. Choose a new path.") from None
+
+
+def _record(args: argparse.Namespace, directory: Path) -> None:
+    if args.window:
+        from .native import record_window
+
+        record_window(
+            directory, args.window, video=not args.events_only, expected_id=args.expect_id
+        )
+    else:
+        from .capture import record_web
+
+        if args.expect_id:
+            raise SkySkillError("--expect-id applies only to Windows windows.")
+        try:
+            url = start_url(args.url or DEMO_URL)
+        except ValueError:
+            raise SkySkillError(
+                "Use a clean HTTPS or loopback start URL without query, fragment or credentials."
+            ) from None
+        asyncio.run(record_web(directory, url, video=not args.events_only))
+
+
+def _compile(args: argparse.Namespace, directory: Path) -> Workflow:
+    plan = analyze(
+        directory,
+        args.name,
+        intent=args.intent,
+        provider=args.provider,
+        model=args.model,
+        port=args.local_port,
+        share_frames=args.share_frames,
+        frame_limit=args.frames,
+    )
+    return revise(plan, rename=_pairs(args.rename), verify=_pairs(args.verify), drop=set(args.drop))
+
+
+async def demo(out: Path) -> dict[str, Any]:
+    from .capture import record_web
+
+    if out.exists():
+        raise SkySkillError("The demo needs an unused output directory.")
+    trace = await record_web(out / "recording", sample=True, pace=0.35)
+    plan = learn(
+        trace,
+        "plan-field-trip",
+        "Preview a Fieldnotes trip brief with a title, region and optional map",
+    )
+    plan = revise(plan, verify={plan.steps[-1].id: "trip_title"})
+    skill = write_skill(plan, out / "skills")
+    checked = check_skill(skill)
+    _new_file(out / "inputs.json", json_bytes(SAMPLE_INPUT))
+    _new_file(out / f"{checked.name}.zip", archive(checked))
+    report = await replay(checked, SAMPLE_INPUT, set())
+    _new_file(out / "run.json", json_bytes(report.model_dump(exclude_none=True)))
+    return {
+        "status": report.status,
+        "skill": str(skill),
+        "recording": str(out / "recording"),
+        "input": str(out / "inputs.json"),
+        "report": str(out / "run.json"),
+        "steps": len(plan.steps),
+        "parameters": [p.name for p in plan.parameters],
+        "video": trace.video,
+        "keyframes": len(trace.frames),
+    }
+
+
+async def doctor() -> dict[str, Any]:
+    from playwright.async_api import Error, async_playwright
+
+    browser = None
+    try:
+        async with async_playwright() as pw:
+            instance = await pw.chromium.launch()
+            browser = instance.version
+            await instance.close()
+    except Error:
+        pass
+    return {
+        "status": "ready" if browser else "needs-browser",
+        "version": __version__,
+        "python": platform.python_version(),
+        "chromium": browser,
+        "windows": sys.platform == "win32" and find_spec("pywinauto") is not None,
+        "mcp": find_spec("mcp") is not None,
+        "install": None if browser else "python -m playwright install chromium",
+    }
+
+
+def dispatch(args: argparse.Namespace) -> dict[str, Any] | None:
+    command = args.command
+    if command == "doctor":
+        return asyncio.run(doctor())
+    if command == "demo":
+        return asyncio.run(demo(args.out))
+    if command == "studio":
+        from .studio import serve
+
+        serve(args.data, args.port, not args.no_open)
+        return None
+    if command == "mcp":
+        from .agent import serve_mcp
+
+        serve_mcp(args.library, args.allow_demo)
+        return None
+    if command == "eval":
+        from .evaluation import evaluate
+
+        result = asyncio.run(
+            evaluate(
+                quick=args.quick,
+                local_vision=args.local_vision,
+                local_port=args.local_port,
+                model=args.model,
+            )
+        )
+        if args.out:
+            _new_file(args.out, json_bytes(result))
+        return result
+    if command == "record":
+        _record(args, args.out)
+        return {"status": "recorded", "recording": str(args.out)}
+    if command in {"learn", "teach"}:
+        try:
+            check_slug(args.name)
+        except ValueError:
+            raise SkySkillError(
+                "Use a short lowercase name with only letters, digits and single hyphens."
+            ) from None
+        if (args.out / args.name).exists():
+            raise SkySkillError("Skill already exists. Select a new name or output directory.")
+        recording = args.recording or HOME / "recordings" / (
+            datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8]
+        )
+        if command == "teach":
+            if args.events_only and args.provider != "rules":
+                raise SkySkillError("Event-only sessions require the rules provider.")
+            print(f"Private recording: {recording}", file=sys.stderr)
+            _record(args, recording)
+        plan = _compile(args, recording)
+        directory = write_skill(plan, args.out)
+        return {
+            "status": "generated",
+            "skill": str(directory),
+            "recording": str(recording),
+            "plan": preview(plan),
+        }
+    if command == "build":
+        plan = load_workflow(args.workflow)
+        return {"status": "built", "skill": str(write_skill(plan, args.out))}
+    plan = check_skill(args.skill)
+    if command == "check":
+        return {
+            "status": "valid",
+            "name": plan.name,
+            "approvals": plan.approvals,
+            "outcome_check": plan.has_outcome,
+        }
+    if command == "pack":
+        destination = args.out or Path(plan.name + ".zip")
+        if destination.resolve().is_relative_to(args.skill.resolve()):
+            raise SkySkillError("Create the archive outside the skill directory.")
+        _new_file(destination, archive(plan))
+        return {"status": "packed", "archive": str(destination)}
+    values = {}
+    if args.input:
+        values = (
+            parse_object(sys.stdin.buffer.read(MAX_JSON + 1))
+            if args.input == "-"
+            else read_object(Path(args.input))
+        )
+        bind(plan, values)
+    if not args.apply:
+        return preview(plan)
+    report = asyncio.run(
+        replay(
+            plan,
+            values,
+            set(args.approve),
+            headed=args.headed,
+            window=args.window,
+            timeout_ms=args.timeout_ms,
+        )
+    )
+    return report.model_dump(exclude_none=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    args = parser().parse_args(argv)
+    try:
+        result = dispatch(args)
+        if result is not None:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            if result.get("status") in {"failed", "needs-browser"}:
+                return 1
+        return 0
+    except KeyboardInterrupt:
+        print("Stopped.", file=sys.stderr)
+        return 130
+    except (SkySkillError, ValidationError, OSError) as exc:
+        if isinstance(exc, SkySkillError):
+            message = str(exc)
+        elif isinstance(exc, ValidationError):
+            message = (
+                "Invalid or sensitive metadata. Review the input names, labels and workflow schema."
+            )
+        else:
+            message = "Could not access a required file, application or service. Check paths and permissions."
+        print(
+            json.dumps({"status": "error", "error": message}, ensure_ascii=False), file=sys.stderr
+        )
+        return 2

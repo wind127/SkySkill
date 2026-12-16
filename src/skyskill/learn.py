@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Mapping
 from typing import cast
 
 from .models import Event, FieldType, Operation, Parameter, Step, Trace, Workflow
@@ -147,7 +148,7 @@ def revise(
     rename: dict[str, str] | None = None,
     titles: dict[str, str] | None = None,
     drop: set[str] | None = None,
-    verify: dict[str, str | None] | None = None,
+    verify: Mapping[str, str | None] | None = None,
 ) -> Workflow:
     """Make explicit edits, atomically rebinding all references and revalidating."""
     rename = rename or {}
