@@ -69,3 +69,7 @@ python_version = "3.10"
 check_untyped_defs = true
 warn_unused_ignores = true
 warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["pywinauto.*", "win32gui", "win32process", "win32api", "win32con", "comtypes.*"]
+ignore_missing_imports = true
