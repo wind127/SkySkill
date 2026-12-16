@@ -7,7 +7,7 @@ import ctypes
 import queue
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any, ClassVar
@@ -452,8 +452,13 @@ class NativeCapture:
         self.recording.close()
 
 
-def record_window(
-    directory: Path, title: str, *, video: bool = True, expected_id: str | None = None
+async def record_window(
+    directory: Path,
+    title: str,
+    *,
+    video: bool = True,
+    expected_id: str | None = None,
+    stop_requested: Callable[[Recording], bool] | None = None,
 ) -> Trace:
     """Show a persistent, explicit pause/finish control while the window is recorded."""
     _windows()
@@ -490,12 +495,14 @@ def record_window(
         capture = NativeCapture(directory, title, video=video)
         while not done and capture.tick():
             rec = capture.recording
+            if stop_requested and stop_requested(rec):
+                break
             state = "Paused" if rec.paused else "Recording"
             label.configure(
                 text=f"{state} · {capture.window.app} · {len(rec.events)} events · {rec.elapsed // 1000}s"
             )
             toolbar.update()
-            time.sleep(0.055)
+            await asyncio.sleep(0.055)
         return capture.finish(expected_id)
     finally:
         if capture:

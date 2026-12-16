@@ -6,6 +6,7 @@ sessions/
 artifacts/
 exports/
 *.webm
+!src/skyskill/assets/practice/screen.webm
 *.mp4
 *.har
 *.gguf

@@ -188,8 +188,10 @@ def _record(args: argparse.Namespace, directory: Path) -> None:
     if args.window:
         from .native import record_window
 
-        record_window(
-            directory, args.window, video=not args.events_only, expected_id=args.expect_id
+        asyncio.run(
+            record_window(
+                directory, args.window, video=not args.events_only, expected_id=args.expect_id
+            )
         )
     else:
         from .capture import record_web

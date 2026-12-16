@@ -1,0 +1,159 @@
+{
+  "format": "skyskill.trace/v1",
+  "source": {
+    "kind": "web",
+    "url": "https://fieldnotes.skyskill.test/"
+  },
+  "duration_ms": 14953,
+  "events": [
+    {
+      "t": 4000,
+      "op": "focus",
+      "target": {
+        "role": "textbox",
+        "name": "Trip title",
+        "label": "Trip title",
+        "test_id": "trip-title",
+        "element_id": "trip-title",
+        "placeholder": "Weekend escape",
+        "automation_id": "",
+        "submit": false
+      },
+      "x": 232,
+      "y": 356,
+      "reason": ""
+    },
+    {
+      "t": 6156,
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Trip title",
+        "label": "Trip title",
+        "test_id": "trip-title",
+        "element_id": "trip-title",
+        "placeholder": "Weekend escape",
+        "automation_id": "",
+        "submit": false
+      },
+      "field": "text",
+      "reason": ""
+    },
+    {
+      "t": 7953,
+      "op": "select",
+      "target": {
+        "role": "combobox",
+        "name": "Region",
+        "label": "Region",
+        "test_id": "",
+        "element_id": "region",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "field": "option",
+      "reason": ""
+    },
+    {
+      "t": 10092,
+      "op": "focus",
+      "target": {
+        "role": "checkbox",
+        "name": "Include a map",
+        "label": "Include a map",
+        "test_id": "",
+        "element_id": "map",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "x": 119,
+      "y": 533,
+      "reason": ""
+    },
+    {
+      "t": 10092,
+      "op": "toggle",
+      "target": {
+        "role": "checkbox",
+        "name": "Include a map",
+        "label": "Include a map",
+        "test_id": "",
+        "element_id": "map",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "field": "boolean",
+      "reason": ""
+    },
+    {
+      "t": 12358,
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Preview brief",
+        "label": "",
+        "test_id": "",
+        "element_id": "preview",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "x": 320,
+      "y": 600,
+      "reason": ""
+    },
+    {
+      "t": 14562,
+      "op": "verify",
+      "target": {
+        "role": "status",
+        "name": "",
+        "label": "",
+        "test_id": "",
+        "element_id": "",
+        "placeholder": "",
+        "automation_id": "",
+        "submit": false
+      },
+      "reason": ""
+    }
+  ],
+  "frames": [
+    {
+      "t": 2015,
+      "file": "frames/00000.jpg",
+      "change": 1.0
+    },
+    {
+      "t": 4265,
+      "file": "frames/00001.jpg",
+      "change": 0.00165
+    },
+    {
+      "t": 8125,
+      "file": "frames/00002.jpg",
+      "change": 0.00335
+    },
+    {
+      "t": 10281,
+      "file": "frames/00003.jpg",
+      "change": 0.00867
+    },
+    {
+      "t": 12625,
+      "file": "frames/00004.jpg",
+      "change": 0.01309
+    },
+    {
+      "t": 14781,
+      "file": "frames/00005.jpg",
+      "change": 0.00196
+    }
+  ],
+  "video": "screen.webm",
+  "width": 1280,
+  "height": 800
+}

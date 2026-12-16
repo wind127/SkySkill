@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="preload" href="/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <title>SkySkill Studio</title>
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <div id="studio" class="layout">
+    <aside id="library" aria-label="SkySkill">
+      <div class="brand"><img src="/mark.svg" width="34" height="34" alt="">SkySkill<button class="icon close-nav" data-act="nav" aria-label="Close"></button></div>
+      <div id="library-tools"></div>
+      <nav id="items" aria-label="Skills"></nav>
+      <div class="aside-end">
+        <div class="sky-art" aria-hidden="true">
+          <svg viewBox="0 0 246 114" fill="none" preserveAspectRatio="xMidYMid meet">
+            <path d="M-4 89C57 97 119 43 77 32 42 22 46 89 123 64Q145 57 168 33" stroke="#9cbae9" stroke-dasharray="4 6" stroke-linecap="round" stroke-width="1.6"/>
+            <path d="M139 83q6-10 19-6c6-20 30-23 36-4q12-3 18 10" stroke="#cfdef3" stroke-width="1.65" stroke-linecap="round"/>
+            <path d="M24 42q5-8 14-6 11-19 24 0" stroke="#dce8fa" stroke-width="1.65" stroke-linecap="round"/>
+            <path d="M115 16v10m-5-5h10M219 48v8m-4-4h8" stroke="#accaf7" stroke-width="2" stroke-linecap="round"/>
+            <path d="m167 23 43-11-24 33-4-16 24-15-28 12Z" fill="#6b9bfb"/>
+            <path d="m178 26 28-12-24 15-6 6Z" fill="#b6d3fd"/>
+          </svg>
+        </div>
+        <p class="slogan">Demonstrate once.<br>Automate forever.</p>
+        <div id="aside-actions"></div>
+      </div>
+    </aside>
+    <button id="shade" data-act="nav" tabindex="-1" aria-label="Close"></button>
+    <main>
+      <div id="toolbar"></div>
+      <div id="workspace" aria-live="polite">
+        <div class="waiting"><img src="/mark.svg" width="42" height="42" alt="">SkySkill Studio</div>
+      </div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to use SkySkill Studio.</noscript>
+</body>
+</html>
