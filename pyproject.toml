@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skyskill"
+version = "0.1.0"
+description = "Turn a recorded computer demonstration into a reusable, reviewable Agent Skill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "SkySkill contributors" }]
+keywords = ["agent-skills", "automation", "playwright", "multimodal", "demonstration"]
+dependencies = [
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0.2,<7",
+  "playwright>=1.53,<2",
+  "Pillow>=11.3,<14",
+  "imageio-ffmpeg>=0.5,<1",
+  "httpx>=0.28,<1",
+  "starlette>=0.48,<2",
+  "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+windows = ["pywinauto>=0.6.9,<0.7; sys_platform == 'win32'"]
+mcp = ["mcp>=1.12,<2"]
+
+[dependency-groups]
+dev = [
+  "build>=1.2", "hatchling>=1.25", "jsonschema>=4.23", "mypy>=1.15",
+  "pytest>=8.3", "pytest-asyncio>=1", "pytest-cov>=6", "ruff>=0.11", "types-PyYAML>=6",
+]
+
+[project.urls]
+Repository = "https://github.com/wind127/SkySkill"
+Issues = "https://github.com/wind127/SkySkill/issues"
+
+[project.scripts]
+skyskill = "skyskill.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skyskill"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/skyskill", "tests", "examples", "docs", "LICENSE", "README*.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "browser: opens an isolated Chromium browser",
+  "native: uses only the Windows test fixture",
+  "live_model: opt-in test against a local multimodal endpoint",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E","F","I","B","UP","SIM","RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
