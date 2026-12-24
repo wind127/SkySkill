@@ -1,7 +1,10 @@
 # <img src="src/skyskill/studio_ui/mark.svg" width="36" alt=""> SkySkill
 
-**Demonstrate once. Automate forever.**\
-[简体中文](README.zh-CN.md) · [Website](https://wind127.github.io/SkySkill/) · [41s demo](https://wind127.github.io/SkySkill/#demo) · [Example skill](examples/plan-field-trip/SKILL.md)
+**Demonstrate once. Automate forever.**
+
+**English** · [简体中文](README.zh-CN.md) · [Website](https://wind127.github.io/SkySkill/) · [41s demo](https://wind127.github.io/SkySkill/#demo) · [Example skill](examples/plan-field-trip/SKILL.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 **Same form, different values?** Record a browser or Windows task once. SkySkill gives operations teams, QA engineers and agent builders an editable [Agent Skill](https://agentskills.io/specification) that replays the steps with new inputs and checks the result.
 
