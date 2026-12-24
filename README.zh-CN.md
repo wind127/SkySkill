@@ -4,8 +4,6 @@
 
 [English](README.md) · **简体中文** · [项目主页](https://wind127.github.io/SkySkill/zh/) · [41 秒演示](https://wind127.github.io/SkySkill/zh/#demo) · [示例技能](examples/plan-field-trip/SKILL.md)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
-
 **每次只换几个值，整张表还得重填？** 运营人员、测试工程师和 Agent 开发者只需在网页或 Windows 应用里演示一次，SkySkill 就会提取步骤和参数，生成可编辑的 [Agent Skill](https://agentskills.io/specification)。下次换一组输入，Agent 就能重放并核对结果。
 
 [![你演示一次冰岛行程，附带地图。SkySkill 生成 SKILL.md，Agent 用同一技能制作不带地图的京都行程。](docs/assets/replay.zh-CN.svg)](https://wind127.github.io/SkySkill/zh/#demo)
@@ -18,6 +16,8 @@
 在本机安装，跑通示例后启动。
 https://github.com/wind127/SkySkill
 ```
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 **自己安装**　首次启动需联网下载依赖。练习无需账号、API 密钥或模型。
 

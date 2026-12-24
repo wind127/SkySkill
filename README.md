@@ -4,8 +4,6 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Website](https://wind127.github.io/SkySkill/) · [41s demo](https://wind127.github.io/SkySkill/#demo) · [Example skill](examples/plan-field-trip/SKILL.md)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
-
 **Same form, different values?** Record a browser or Windows task once. SkySkill gives operations teams, QA engineers and agent builders an editable [Agent Skill](https://agentskills.io/specification) that replays the steps with new inputs and checks the result.
 
 [![One demonstration builds an Iceland brief with a map. SkySkill generates SKILL.md. The agent reuses it for Kyoto without a map.](docs/assets/replay.svg)](https://wind127.github.io/SkySkill/#demo)
@@ -18,6 +16,8 @@ Paste this into Codex or another agent that can run commands on your computer.
 Install, run the demo and launch.
 https://github.com/wind127/SkySkill
 ```
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 **Installing it yourself?** The first launch needs internet. The demo needs no account, API key or model.
 
