@@ -1,30 +1,31 @@
 # <img src="src/skyskill/studio_ui/mark.svg" width="36" alt=""> SkySkill
 
-**Demonstrate once. Automate forever.**
-
 **English** · [简体中文](README.zh-CN.md) · [Website](https://wind127.github.io/SkySkill/) · [41s demo](https://wind127.github.io/SkySkill/#demo) · [Example skill](examples/plan-field-trip/SKILL.md)
 
-**Same form, different values?** Record a browser or Windows task once. SkySkill gives operations teams, QA engineers and agent builders an editable [Agent Skill](https://agentskills.io/specification) that replays the steps with new inputs and checks the result.
+**Record an Iceland trip with a map. Replay it for Kyoto without one.** SkySkill turns a repeated browser or Windows task into an editable [Agent Skill](https://agentskills.io/specification) so operations and QA teams can change the inputs and verify the result.
 
-[![One demonstration builds an Iceland brief with a map. SkySkill generates SKILL.md. The agent reuses it for Kyoto without a map.](docs/assets/replay.svg)](https://wind127.github.io/SkySkill/#demo)
+[![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
+
+Highlights from the offline example with the wait shortened. [Full screenshot](docs/assets/studio.png) · [Download video](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [Download the generated skill](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [See the inputs](examples/inputs.json)
 
 ## Install with one prompt
 
 Paste this into Codex or another agent that can run commands on your computer.
 
 ```text
-Install, run the demo and launch.
-https://github.com/wind127/SkySkill
+Use https://github.com/wind127/SkySkill to install locally, verify the Kyoto demo and open Studio.
 ```
-
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 **Installing it yourself?** The first launch needs internet. The demo needs no account, API key or model.
 
 - **Windows x64**　[Download the starter ZIP (27 MB)](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip), extract it completely and double-click `Start-SkySkill.cmd`. No Python setup. Expect about 122 MiB of first-run downloads with Edge available.
 - **macOS / Linux**　[Download the source ZIP](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip), extract it and run `sh start.sh` inside the project folder. Requires uv or Python 3.10+ with venv and pip.
 
+For a terminal check, run `.\Start-SkySkill.cmd --check` on Windows or `sh start.sh --check` on macOS/Linux. Look for `Spring notebook · Kyoto · No map`.
+
 [Agent instructions](INSTALL.md#for-a-local-coding-agent) · [Setup help](INSTALL.md#troubleshooting) · [Record your first skill](docs/cli.md) · [Add local vision](docs/vision.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.3-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 ## What can you stop repeating?
 
@@ -38,9 +39,7 @@ https://github.com/wind127/SkySkill
 
 The recorded trip brief uses **Iceland** with a map. SkySkill finds **five steps and three inputs**. In Studio choose **Plan a field trip → Test run**, enter “Spring notebook”, choose **Kyoto**, leave the map off and press **Run skill**.
 
-[![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
-
-Highlights from the offline example with the wait shortened. [Full screenshot](docs/assets/studio.png) · [Download video](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4) · [Download the generated skill](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [See the inputs](examples/inputs.json)
+[![One demonstration builds an Iceland brief with a map. SkySkill generates SKILL.md. The agent reuses it for Kyoto without a map.](docs/assets/replay.svg)](https://wind127.github.io/SkySkill/#demo)
 
 ### Share the skill and keep the recording local
 

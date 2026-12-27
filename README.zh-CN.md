@@ -1,30 +1,31 @@
 # <img src="src/skyskill/studio_ui/mark.svg" width="36" alt=""> SkySkill
 
-**Demonstrate once. Automate forever.**
-
 [English](README.md) · **简体中文** · [项目主页](https://wind127.github.io/SkySkill/zh/) · [41 秒演示](https://wind127.github.io/SkySkill/zh/#demo) · [示例技能](examples/plan-field-trip/SKILL.md)
 
-**每次只换几个值，整张表还得重填？** 运营人员、测试工程师和 Agent 开发者只需在网页或 Windows 应用里演示一次，SkySkill 就会提取步骤和参数，生成可编辑的 [Agent Skill](https://agentskills.io/specification)。下次换一组输入，Agent 就能重放并核对结果。
+**录一次带地图的冰岛行程，换成京都、取消地图，再跑一遍。** SkySkill 把重复的网页或 Windows 操作转成可编辑的 [Agent Skill](https://agentskills.io/specification)，让运营和测试人员换参数就能重放并检查结果。
 
-[![你演示一次冰岛行程，附带地图。SkySkill 生成 SKILL.md，Agent 用同一技能制作不带地图的京都行程。](docs/assets/replay.zh-CN.svg)](https://wind127.github.io/SkySkill/zh/#demo)
+[![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
+
+上图节选自离线示例，省略了等待时间。[查看高清截图](docs/assets/studio.zh-CN.png) · [下载视频](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [下载生成的技能包](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [查看输入样例](examples/inputs.json)
 
 ## 一句话部署
 
 复制给能在本机执行命令的 Agent，例如 Codex。
 
 ```text
-在本机安装，跑通示例后启动。
-https://github.com/wind127/SkySkill
+按 https://github.com/wind127/SkySkill 在本机安装，验证京都行程示例后打开工作台。
 ```
-
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.2-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 **自己安装**　首次启动需联网下载依赖。练习无需账号、API 密钥或模型。
 
 - **Windows x64**　[下载启动包（27 MB）](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip)，完整解压，双击 `Start-SkySkill.cmd`。无需预装 Python。若可用 Edge，首次启动还需下载约 122 MiB。
 - **macOS / Linux**　[下载源码](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip)，解压后在项目目录运行 `sh start.sh`。需要 uv 或带 venv 和 pip 的 Python 3.10+。
 
+只想检查是否装好时，Windows 运行 `.\Start-SkySkill.cmd --check`，macOS 或 Linux 运行 `sh start.sh --check`。看到 `Spring notebook · Kyoto · No map` 即验证通过。
+
 [Agent 部署说明](INSTALL.md#for-a-local-coding-agent) · [安装与排错](INSTALL.md#中文安装) · [录制第一个技能](docs/cli.zh-CN.md) · [接入本地视觉模型](docs/vision.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.3-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
 ## 哪些操作可以交给 Agent？
 
@@ -38,9 +39,7 @@ https://github.com/wind127/SkySkill
 
 在内置练习「制作旅行简报」里，第一次演示选择冰岛并附带地图。工作台从中整理出 **5 个步骤、3 个参数**。点击「试运行」，把标题改成「春日手记」，地区选 Kyoto，取消地图，再点「执行技能」。
 
-[![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
-
-上图节选自离线示例，省略了等待时间。[查看高清截图](docs/assets/studio.zh-CN.png) · [下载视频](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Studio.mp4) · [下载生成的技能包](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [查看输入样例](examples/inputs.json)
+[![你演示一次冰岛行程，附带地图。SkySkill 生成 SKILL.md，Agent 用同一技能制作不带地图的京都行程。](docs/assets/replay.zh-CN.svg)](https://wind127.github.io/SkySkill/zh/#demo)
 
 ### 分享技能，录屏留在本机
 
