@@ -6,14 +6,13 @@
 
 [![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
 
-Highlights from the offline example with the wait shortened. [Full screenshot](docs/assets/studio.png) · [Download video](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [Download the generated skill](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [See the inputs](examples/inputs.json)
-
 ## Install with one prompt
 
 Paste this into Codex or another agent that can run commands on your computer.
 
 ```text
-Use https://github.com/wind127/SkySkill to install locally, verify the Kyoto demo and open Studio.
+Install, test demo, open Studio.
+https://github.com/wind127/SkySkill
 ```
 
 **Installing it yourself?** The first launch needs internet. The demo needs no account, API key or model.
@@ -40,6 +39,8 @@ For a terminal check, run `.\Start-SkySkill.cmd --check` on Windows or `sh start
 The recorded trip brief uses **Iceland** with a map. SkySkill finds **five steps and three inputs**. In Studio choose **Plan a field trip → Test run**, enter “Spring notebook”, choose **Kyoto**, leave the map off and press **Run skill**.
 
 [![One demonstration builds an Iceland brief with a map. SkySkill generates SKILL.md. The agent reuses it for Kyoto without a map.](docs/assets/replay.svg)](https://wind127.github.io/SkySkill/#demo)
+
+Studio recording from the offline example with the wait shortened. [Full screenshot](docs/assets/studio.png) · [Download video](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [Download the generated skill](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [See the inputs](examples/inputs.json)
 
 ### Share the skill and keep the recording local
 

@@ -6,14 +6,13 @@
 
 [![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
 
-上图节选自离线示例，省略了等待时间。[查看高清截图](docs/assets/studio.zh-CN.png) · [下载视频](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [下载生成的技能包](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [查看输入样例](examples/inputs.json)
-
 ## 一句话部署
 
 复制给能在本机执行命令的 Agent，例如 Codex。
 
 ```text
-按 https://github.com/wind127/SkySkill 在本机安装，验证京都行程示例后打开工作台。
+在本机安装，跑通京都示例后打开工作台。
+https://github.com/wind127/SkySkill
 ```
 
 **自己安装**　首次启动需联网下载依赖。练习无需账号、API 密钥或模型。
@@ -40,6 +39,8 @@
 在内置练习「制作旅行简报」里，第一次演示选择冰岛并附带地图。工作台从中整理出 **5 个步骤、3 个参数**。点击「试运行」，把标题改成「春日手记」，地区选 Kyoto，取消地图，再点「执行技能」。
 
 [![你演示一次冰岛行程，附带地图。SkySkill 生成 SKILL.md，Agent 用同一技能制作不带地图的京都行程。](docs/assets/replay.zh-CN.svg)](https://wind127.github.io/SkySkill/zh/#demo)
+
+工作台实录节选自离线示例，省略了等待时间。[查看高清截图](docs/assets/studio.zh-CN.png) · [下载视频](https://github.com/wind127/SkySkill/releases/download/v0.1.2/SkySkill-Studio.mp4) · [下载生成的技能包](https://github.com/wind127/SkySkill/releases/latest/download/plan-field-trip.zip) · [查看输入样例](examples/inputs.json)
 
 ### 分享技能，录屏留在本机
 
