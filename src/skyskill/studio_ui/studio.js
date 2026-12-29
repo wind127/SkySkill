@@ -85,9 +85,13 @@ async function request(path, data, binary = false, method = "POST") {
 const endpoint = (suffix) => `skills/${project.id}/${suffix}`;
 const plan = () => project.workflow;
 const practice = () => plan().source.url === "https://fieldnotes.skyskill.test/";
-function sidebar(query = "") {
+function sidebar(query) {
+  const needle = query.trim().toLowerCase();
+  // A localized title stays searchable when the display language changes.
   const items = catalogue.items.filter((s) =>
-    [s.name, skillTitle(s.name), s.intent].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+    [s.name, skillTitle(s.name, false), skillTitle(s.name, true), s.intent].some((text) =>
+      text?.toLowerCase().includes(needle),
+    ),
   );
   $("#items").innerHTML =
     `<div class="nav-title"><span>${t("My skills", "技能库")}</span><span>${items.length}</span></div>` +
@@ -105,11 +109,14 @@ function chrome() {
   document.documentElement.lang = chinese ? "zh-CN" : "en";
   document.title = skillTitle(w.name) + " · SkySkill Studio";
   $(".close-nav").innerHTML = icon("x");
+  const query = $("#search")?.value ?? "";
   $("#library-tools").innerHTML =
     btn("new", t("New recording", "新建录制"), "plus", "primary") +
     `<div class="search"><label>${icon("search")}<input id="search" type="search" placeholder="${t("Search skills", "搜索技能")}" aria-label="${t("Search skills", "搜索技能")}"></label><kbd>/</kbd></div>`;
-  $("#search").addEventListener("input", (e) => sidebar(e.target.value));
-  sidebar();
+  const search = $("#search");
+  search.value = query;
+  search.addEventListener("input", () => sidebar(search.value));
+  sidebar(query);
   $("#aside-actions").innerHTML =
     `<button data-act="guide">${icon("book-open")}${t("Quick guide", "使用指南")}</button>
     <button data-act="storage">${icon("hard-drive")}${t("Local storage", "本地存储")}</button>`;

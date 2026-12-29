@@ -9,8 +9,8 @@ export function language() {
   localStorage.setItem("skyskill.language", chinese ? "zh" : "en");
 }
 
-export function skillTitle(name) {
-  if (name === "plan-field-trip") return t("Plan a field trip", "制作旅行简报");
+export function skillTitle(name, useChinese = chinese) {
+  if (name === "plan-field-trip") return useChinese ? "制作旅行简报" : "Plan a field trip";
   return name.replaceAll("-", " ").replace(/^./, (first) => first.toUpperCase());
 }
 

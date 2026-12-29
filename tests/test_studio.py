@@ -33,7 +33,7 @@ async def client(tmp_path):
 async def test_loopback_security(client):
     for path in ["/api/library", PATH, PATH + "/media/video", PATH + "/export"]:
         for header in [
-            {"X-SkySkill-Token": "wrong"},
+            {"X-SkySkill-Token": secrets.token_urlsafe(32)},
             {"Origin": "https://example.org"},
             {"Host": "example.org"},
         ]:
@@ -235,6 +235,25 @@ async def test_studio_cli_and_browser(tmp_path: Path):
             await page.goto(link)
             await expect(page.locator("#movie")).to_have_js_property("readyState", 4, timeout=12000)
             assert "#" not in page.url
+            search = page.locator("#search")
+            switch = page.locator("[data-act=lang]")
+            selected = page.locator("#items [aria-current=page]")
+            await search.fill("Plan a field trip")
+            await switch.click()
+            await expect(search).to_have_value("Plan a field trip")
+            await expect(selected).to_have_text("制作旅行简报")
+            await search.fill("旅行简报")
+            await switch.click()
+            await expect(search).to_have_value("旅行简报")
+            await expect(selected).to_have_text("Plan a field trip")
+            await search.fill("not-a-match")
+            await switch.click()
+            await expect(search).to_have_value("not-a-match")
+            await expect(page.locator("#items .blank")).to_have_text("未找到匹配的技能。")
+            await search.fill("")
+            await switch.click()
+            await expect(selected).to_have_text("Plan a field trip")
+            await expect(page.locator("#movie")).to_have_js_property("readyState", 4, timeout=12000)
             await page.locator("[data-act=seek]").nth(2).click()
             assert await page.locator("#movie").evaluate("v=>v.currentTime") > 5
             await page.locator('[data-id="skill"]').click()
@@ -293,4 +312,4 @@ async def test_studio_cli_and_browser(tmp_path: Path):
     finally:
         if proc.returncode is None:
             proc.terminate()
-        await proc.wait()
+        await proc.communicate()
