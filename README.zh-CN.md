@@ -6,21 +6,31 @@
 
 [![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
 
-## 一句话部署
+<a id="一句话部署"></a>
 
-复制给能在本机执行命令的 Agent，例如 Codex。
+## 快速开始
+
+复制给能在本机执行命令的编程助手。首次启动需要联网下载依赖，内置练习无需账号、API 密钥或模型。
 
 ```text
-在本机安装，跑通京都示例后打开工作台。
-https://github.com/wind127/SkySkill
+请在本机安装 https://github.com/wind127/SkySkill，用 --verify 运行内置京都示例，核对输出包含「Spring notebook · Kyoto · No map」，确认工作台能打开，不分享私有链接。
 ```
 
-**自己安装**　首次启动需联网下载依赖。练习无需账号、API 密钥或模型。
+**自己运行同一项检查。** 选择对应平台，在解压后包含启动脚本的目录里运行一条命令。
 
-- **Windows x64**　[下载启动包（27 MB）](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip)，完整解压，双击 `Start-SkySkill.cmd`。无需预装 Python。若可用 Edge，首次启动还需下载约 122 MiB。
-- **macOS / Linux**　[下载源码](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip)，解压后在项目目录运行 `sh start.sh`。需要 uv 或带 venv 和 pip 的 Python 3.10+。
+**Windows x64** · [下载启动包（27 MB）](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip)并完整解压。无需预装 Python。若可用 Edge，首次启动还需下载约 122 MiB。
 
-只想检查是否装好时，Windows 运行 `.\Start-SkySkill.cmd --check`，macOS 或 Linux 运行 `sh start.sh --check`。看到 `Spring notebook · Kyoto · No map` 即验证通过。
+```powershell
+.\Start-SkySkill.cmd --verify
+```
+
+**macOS / Linux** · [下载源码](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip)并解压。需要 uv 或带 venv 和 pip 的 Python 3.10+。
+
+```sh
+sh start.sh --verify
+```
+
+**核对两项结果。** 终端先显示 `Spring notebook · Kyoto · No map`，随后浏览器打开工作台。使用期间保持终端运行，不要分享本机私有链接。只想验证示例并退出时，把 `--verify` 换成 `--check`，工作台就不会打开。
 
 [Agent 部署说明](INSTALL.md#for-a-local-coding-agent) · [安装与排错](INSTALL.md#中文安装) · [录制第一个技能](docs/cli.zh-CN.md) · [接入本地视觉模型](docs/vision.md)
 

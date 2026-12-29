@@ -6,21 +6,31 @@
 
 [![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
 
-## Install with one prompt
+<a id="install-with-one-prompt"></a>
 
-Paste this into Codex or another agent that can run commands on your computer.
+## Quick start
+
+Paste this into a coding assistant on your computer. The first launch downloads dependencies. The built-in practice needs no account, API key or model.
 
 ```text
-Install, test demo, open Studio.
-https://github.com/wind127/SkySkill
+Install https://github.com/wind127/SkySkill locally, run the bundled Kyoto example with --verify, check for “Spring notebook · Kyoto · No map” and confirm that Studio opens without sharing its private link.
 ```
 
-**Installing it yourself?** The first launch needs internet. The demo needs no account, API key or model.
+**Run the same check yourself.** Pick your platform and run one command in the extracted folder containing the launcher.
 
-- **Windows x64**　[Download the starter ZIP (27 MB)](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip), extract it completely and double-click `Start-SkySkill.cmd`. No Python setup. Expect about 122 MiB of first-run downloads with Edge available.
-- **macOS / Linux**　[Download the source ZIP](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip), extract it and run `sh start.sh` inside the project folder. Requires uv or Python 3.10+ with venv and pip.
+**Windows x64** · [Download the starter ZIP (27 MB)](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip) and extract all files. No Python setup is required. Expect about 122 MiB of first-run downloads with Edge available.
 
-For a terminal check, run `.\Start-SkySkill.cmd --check` on Windows or `sh start.sh --check` on macOS/Linux. Look for `Spring notebook · Kyoto · No map`.
+```powershell
+.\Start-SkySkill.cmd --verify
+```
+
+**macOS / Linux** · [Download the source ZIP](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip) and extract it. Use uv or Python 3.10+ with venv and pip.
+
+```sh
+sh start.sh --verify
+```
+
+**Check both results.** The terminal should show `Spring notebook · Kyoto · No map`, then Studio should open in your browser. Keep the terminal open while using Studio and keep the local link private. To verify the example and exit without opening Studio, replace `--verify` with `--check`.
 
 [Agent instructions](INSTALL.md#for-a-local-coding-agent) · [Setup help](INSTALL.md#troubleshooting) · [Record your first skill](docs/cli.md) · [Add local vision](docs/vision.md)
 
