@@ -6,33 +6,36 @@
 
 [![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
 
-<a id="一句话部署"></a>
-
 ## 快速开始
 
-复制给能在本机执行命令的编程助手。首次启动需要联网下载依赖，内置练习无需账号、API 密钥或模型。
+首次启动需要联网下载依赖，内置练习无需账号、API 密钥或模型。
+
+### 一句话部署
+
+将下面两行一起复制给能在本机执行命令的编程助手。
 
 ```text
-请在本机安装 https://github.com/wind127/SkySkill，用 --verify 运行内置京都示例，核对输出包含「Spring notebook · Kyoto · No map」，确认工作台能打开，不分享私有链接。
+请用以下仓库在本机验证京都示例的 No map 和工作台并报告结果
+https://github.com/wind127/SkySkill
 ```
 
-**自己运行同一项检查。** 选择对应平台，在解压后包含启动脚本的目录里运行一条命令。
+按[本机部署说明](INSTALL.md#for-a-local-coding-agent)安装 SkySkill，报告京都示例的结果和工作台能否打开。请勿分享工作台的私有链接。
 
-**Windows x64** · [下载启动包（27 MB）](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip)并完整解压。无需预装 Python。若可用 Edge，首次启动还需下载约 122 MiB。
+### 自己运行同一项检查
 
-```powershell
-.\Start-SkySkill.cmd --verify
-```
+选择对应平台，在解压后包含启动脚本的目录里运行一条命令。
+
+**Windows x64** · [下载启动包（27 MB）](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip)，对照 [SHA256SUMS](https://github.com/wind127/SkySkill/releases/latest/download/SHA256SUMS) 核验 SHA-256 后完整解压。无需预装 Python。若可用 Edge，首次启动还需下载约 122 MiB。
+
+在 PowerShell 中运行 `.\Start-SkySkill.cmd --verify`。
 
 **macOS / Linux** · [下载源码](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip)并解压。需要 uv 或带 venv 和 pip 的 Python 3.10+。
 
-```sh
-sh start.sh --verify
-```
+在终端运行 `sh start.sh --verify`。
 
 **核对两项结果。** 终端先显示 `Spring notebook · Kyoto · No map`，随后浏览器打开工作台。使用期间保持终端运行，不要分享本机私有链接。只想验证示例并退出时，把 `--verify` 换成 `--check`，工作台就不会打开。
 
-[Agent 部署说明](INSTALL.md#for-a-local-coding-agent) · [安装与排错](INSTALL.md#中文安装) · [录制第一个技能](docs/cli.zh-CN.md) · [接入本地视觉模型](docs/vision.md)
+[安装与排错](INSTALL.md#中文安装) · [录制第一个技能](docs/cli.zh-CN.md) · [接入本地视觉模型](docs/vision.md)
 
 ![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.3-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 

@@ -6,33 +6,36 @@
 
 [![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
 
-<a id="install-with-one-prompt"></a>
-
 ## Quick start
 
-Paste this into a coding assistant on your computer. The first launch downloads dependencies. The built-in practice needs no account, API key or model.
+The first launch downloads dependencies. The built-in practice needs no account, API key or model.
+
+### Install with one prompt
+
+Paste both lines into a coding assistant that can run commands on your computer.
 
 ```text
-Install https://github.com/wind127/SkySkill locally, run the bundled Kyoto example with --verify, check for “Spring notebook · Kyoto · No map” and confirm that Studio opens without sharing its private link.
+Test Kyoto (No map) and Studio via
+https://github.com/wind127/SkySkill
 ```
 
-**Run the same check yourself.** Pick your platform and run one command in the extracted folder containing the launcher.
+Use the [local setup instructions](INSTALL.md#for-a-local-coding-agent) to install SkySkill and report the Kyoto result and whether Studio opens. Keep the Studio link private.
 
-**Windows x64** · [Download the starter ZIP (27 MB)](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip) and extract all files. No Python setup is required. Expect about 122 MiB of first-run downloads with Edge available.
+### Run the same check yourself
 
-```powershell
-.\Start-SkySkill.cmd --verify
-```
+Pick your platform and run one command in the extracted folder containing the launcher.
+
+**Windows x64** · [Download the starter ZIP (27 MB)](https://github.com/wind127/SkySkill/releases/latest/download/SkySkill-Windows-x64.zip), check its SHA-256 against [SHA256SUMS](https://github.com/wind127/SkySkill/releases/latest/download/SHA256SUMS) and extract all files. No Python setup is required. Expect about 122 MiB of first-run downloads with Edge available.
+
+In PowerShell, run `.\Start-SkySkill.cmd --verify`.
 
 **macOS / Linux** · [Download the source ZIP](https://github.com/wind127/SkySkill/archive/refs/heads/main.zip) and extract it. Use uv or Python 3.10+ with venv and pip.
 
-```sh
-sh start.sh --verify
-```
+In Terminal, run `sh start.sh --verify`.
 
 **Check both results.** The terminal should show `Spring notebook · Kyoto · No map`, then Studio should open in your browser. Keep the terminal open while using Studio and keep the local link private. To verify the example and exit without opening Studio, replace `--verify` with `--check`.
 
-[Agent instructions](INSTALL.md#for-a-local-coding-agent) · [Setup help](INSTALL.md#troubleshooting) · [Record your first skill](docs/cli.md) · [Add local vision](docs/vision.md)
+[Setup help](INSTALL.md#troubleshooting) · [Record your first skill](docs/cli.md) · [Add local vision](docs/vision.md)
 
 ![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![stack](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20MCP-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v0.1.3-2b7a4b?style=flat-square)](https://github.com/wind127/SkySkill/releases/tag/v0.1.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Verify](https://github.com/wind127/SkySkill/actions/workflows/verify.yml/badge.svg)](https://github.com/wind127/SkySkill/actions/workflows/verify.yml)
 
