@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Website](https://wind127.github.io/SkySkill/) · [41s demo](https://wind127.github.io/SkySkill/#demo) · [Example skill](examples/plan-field-trip/SKILL.md)
 
-**Record an Iceland trip with a map. Replay it for Kyoto without one.** SkySkill turns a repeated browser or Windows task into an editable [Agent Skill](https://agentskills.io/specification) so operations and QA teams can change the inputs and verify the result.
+**Record an Iceland trip with a map. Replay it for Kyoto without one.** Operations and QA teams can use this workflow recorder to turn browser or Windows tasks into an editable [Agent Skill](https://agentskills.io/specification), change the inputs and verify the result.
 
 [![The Studio recording changes to the extracted parameters and SKILL.md. A test run verifies the new Kyoto brief.](docs/assets/studio.gif)](docs/assets/studio.png)
 
@@ -15,7 +15,7 @@ The first launch downloads dependencies. The built-in practice needs no account,
 Paste both lines into a coding assistant that can run commands on your computer.
 
 ```text
-Test Kyoto (No map) and Studio via
+Run INSTALL.md checks locally for
 https://github.com/wind127/SkySkill
 ```
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [项目主页](https://wind127.github.io/SkySkill/zh/) · [41 秒演示](https://wind127.github.io/SkySkill/zh/#demo) · [示例技能](examples/plan-field-trip/SKILL.md)
 
-**录一次带地图的冰岛行程，换成京都、取消地图，再跑一遍。** SkySkill 把重复的网页或 Windows 操作转成可编辑的 [Agent Skill](https://agentskills.io/specification)，让运营和测试人员换参数就能重放并检查结果。
+**录一次带地图的冰岛行程，换成京都、取消地图，再跑一遍。** 运营和测试人员可以录制网页或 Windows 操作，生成可编辑的 [Agent Skill](https://agentskills.io/specification)，换参数重放这段自动化流程并核验结果。
 
 [![工作台实录，先回看冰岛行程，再检查参数和 SKILL.md。用新输入重放后，京都行程通过结果检查。](docs/assets/studio.zh-CN.gif)](docs/assets/studio.zh-CN.png)
 
@@ -15,7 +15,7 @@
 将下面两行一起复制给能在本机执行命令的编程助手。
 
 ```text
-请用以下仓库在本机验证京都示例的 No map 和工作台并报告结果
+请按 INSTALL.md 在本机安装并核验京都无地图示例和工作台
 https://github.com/wind127/SkySkill
 ```
 
