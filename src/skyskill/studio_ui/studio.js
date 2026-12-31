@@ -27,6 +27,7 @@ let catalogue,
 let movieURL,
   frames = [],
   selection = 0,
+  catalogueRequest = 0,
   toastTimer,
   currentJob,
   modalAction,
@@ -392,11 +393,45 @@ modal.addEventListener("submit", async (e) => {
 function closeModal() {
   if ($("#submit")?.getAttribute("aria-busy") !== "true" && modal.dataset.lock !== "yes") modal.close();
 }
-async function refresh(updated, message) {
+async function loadCatalogue() {
+  const generation = ++catalogueRequest;
+  const latest = await request("library");
+  if (generation === catalogueRequest) catalogue = latest;
+}
+async function refresh(change, message) {
+  const owner = project;
+  const form = modal.open ? $("#task") : null;
+  const stillEditing = () => project === owner && (!modal.open || $("#task") === form);
+  let updated;
+  try {
+    updated = await change;
+  } catch (error) {
+    if (stillEditing()) throw error;
+    return;
+  }
+  try {
+    await loadCatalogue();
+  } catch {
+    // Keep the confirmed revision so the next edit does not retry a completed change.
+    const entry = catalogue.items.find((item) => item.id === updated.id);
+    if (entry && owner === project) {
+      entry.name = updated.workflow.name;
+      entry.intent = updated.workflow.intent;
+      entry.steps = updated.workflow.steps.length;
+    }
+    message = t(
+      "Draft saved. Reload Studio to refresh the skill list.",
+      "草稿已保存。请重新加载工作台以刷新技能列表。",
+    );
+  }
+  // Navigation or a newly opened form can happen during either request.
+  if (!stillEditing()) {
+    sidebar($("#search")?.value ?? "");
+    return;
+  }
   const mark = $("#movie")?.currentTime;
   project = updated;
-  catalogue = await request("library");
-  modal.close();
+  if (form) modal.close();
   active = Math.min(active, plan().steps.length - 1);
   workspace();
   if (mark && $("#movie")) $("#movie").currentTime = mark;
@@ -404,7 +439,7 @@ async function refresh(updated, message) {
 }
 async function edit(fields) {
   await refresh(
-    await request(endpoint("edit"), { revision: project.revision, ...fields }),
+    request(endpoint("edit"), { revision: project.revision, ...fields }),
     t("Changes saved locally.", "修改已保存到本地。"),
   );
 }
@@ -711,7 +746,7 @@ function analysisForm() {
     t("Analyze recording", "开始分析"),
     async (data) => {
       const provider = data.get("provider");
-      const result = await request(endpoint("analyze"), {
+      const result = request(endpoint("analyze"), {
         provider,
         revision: project.revision,
         model: data.get("model") || null,
@@ -882,7 +917,7 @@ async function watchRecording(status) {
       if (state.state === "error") throw new Error(state.error);
       if (state.state === "ready") {
         modal.close();
-        catalogue = await request("library");
+        await loadCatalogue();
         await openProject(state.id);
         if (state.warning) {
           dialog(
@@ -1004,7 +1039,7 @@ const actions = {
   },
   undo: async () =>
     refresh(
-      await request(endpoint("undo"), { revision: project.revision }),
+      request(endpoint("undo"), { revision: project.revision }),
       t("Previous draft restored.", "已恢复上一个草稿。"),
     ),
 };
@@ -1033,7 +1068,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 async function start() {
-  catalogue = await request("library");
+  await loadCatalogue();
   await openProject(catalogue.items[0].id);
   if (["recording", "starting", "paused", "saving", "analyzing"].includes(catalogue.recording.state))
     await watchRecording(catalogue.recording);
